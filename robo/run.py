@@ -65,6 +65,12 @@ def buscar_produtos_reais(cfg, api, pasta_dados):
         n = normalizar_produto(p, marcas_por_id, lcfg.get("unidade_preco", "reais"))
         if n:
             produtos.append(n)
+    # Ajuda a diagnosticar fotos que não carregam: mostra 1 endereço de foto por loja.
+    vistas = set()
+    for n in produtos:
+        if n["marca_nome"] not in vistas:
+            vistas.add(n["marca_nome"])
+            print(f"  Foto de exemplo ({n['marca_nome']}): {n.get('imagem')}")
     return produtos
 
 

@@ -211,6 +211,18 @@ def _para_centavos(valor, unidade):
     return int(round(valor * 100)) if unidade == "reais" else int(round(valor))
 
 
+def _limpar_url_imagem(url):
+    """Páginas https bloqueiam imagens http (conteúdo misto): força https e arruma espaços."""
+    if not isinstance(url, str):
+        return None
+    url = url.strip().replace(" ", "%20")
+    if url.startswith("//"):
+        url = "https:" + url
+    elif url.startswith("http://"):
+        url = "https://" + url[len("http://"):]
+    return url if url.startswith("https://") else None
+
+
 def normalizar_produto(p, marcas_por_id, unidade="reais"):
     """Converte um produto da API para o formato simples usado pelo site."""
     if not isinstance(p, dict) or p.get("available") is False:
@@ -230,8 +242,9 @@ def normalizar_produto(p, marcas_por_id, unidade="reais"):
     for fonte in (p.get("images"), op.get("images")):
         for img in fonte or []:
             if isinstance(img, dict) and img.get("url"):
-                imagem = img["url"]
-                break
+                imagem = _limpar_url_imagem(img["url"])
+                if imagem:
+                    break
         if imagem:
             break
 
