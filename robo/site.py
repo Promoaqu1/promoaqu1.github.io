@@ -151,7 +151,7 @@ def _card(p, ordem, historico, raiz=""):
     menor = '<span class="selo2">Menor preço que vimos</span>' if e_menor else ""
     pagina = raiz + caminho_produto(p)
     foto = (
-        f'<img src="{e(p["imagem"])}" alt="{e(p["nome"])}" loading="lazy">'
+        f'<img src="{e(p["imagem"])}" alt="{e(p["nome"])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
         if p.get("imagem")
         else ""
     )
@@ -194,7 +194,7 @@ def _pagina_produto(cfg, p, historico, exemplo):
         if e_menor:
             hist = '<p><span class="selo2">Menor preço que vimos</span></p>' + hist
     descricao = f"<p>{e(p['descricao'])}</p>" if p.get("descricao") else ""
-    foto = f'<img src="{e(p["imagem"])}" alt="{e(p["nome"])}">' if p.get("imagem") else ""
+    foto = f'<img src="{e(p["imagem"])}" alt="{e(p["nome"])}" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' if p.get("imagem") else ""
     rel = caminho_produto(p)
     url_base = cfg["site_url"].rstrip("/")
     ld = {
@@ -266,4 +266,4 @@ def gerar_site(cfg, produtos, historico, pasta="docs", exemplo=False):
         _escrever(pasta, "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {url_base}/sitemap.xml\n")
     if cfg.get("dominio_proprio") and not exemplo:
         _escrever(pasta, "CNAME", cfg["dominio_proprio"].strip() + "\n")
-    _escrever(pasta, "404.html", _pagina(cfg, "Página não encontrada", "Página não encontrada.", '<main class="wrap"><p class="vazio">Página não encontrada. <a href="/index.html">Voltar ao início</a>.</p></main>', "404.html", exemplo))
+    _escrever(pasta, "404.html", _pagina(cfg, "Página não encontrada", "Página não encontrada.", '<main class="wrap"><p class="vazio">Página não encontrada. <a href="' + e(cfg["site_url"].rstrip("/") + "/") + '">Voltar ao início</a>.</p></main>', "404.html", exemplo))

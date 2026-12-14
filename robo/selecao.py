@@ -1,6 +1,11 @@
 """Escolhe as melhores ofertas e mantém o histórico de preços."""
 
 import datetime as dt
+import unicodedata
+
+
+def _sem_acento(texto):
+    return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
 
 
 def desconto_pct(produto):
@@ -50,8 +55,13 @@ def selecionar(produtos, cfg):
     minimo = sel.get("desconto_minimo_pct", 0)
     aceita_sem = sel.get("mostrar_sem_desconto", True)
 
+    proibidas = [_sem_acento(x) for x in sel.get("excluir_palavras", []) if x]
+
     candidatos = []
     for p in produtos:
+        nome = _sem_acento(p["nome"])
+        if any(x in nome for x in proibidas):
+            continue
         d = desconto_pct(p)
         if d == 0 and not aceita_sem:
             continue

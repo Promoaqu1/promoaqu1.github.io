@@ -201,11 +201,17 @@ def _melhor_opcao(produto):
             if not isinstance(preco, (int, float)) or preco <= 0:
                 continue
             if melhor is None or preco < melhor[0]:
-                melhor = (int(preco), pr.get("listPrice"), op)
+                melhor = (preco, pr.get("listPrice"), op)
     return melhor
 
 
-def normalizar_produto(p, marcas_por_id):
+def _para_centavos(valor, unidade):
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        return None
+    return int(round(valor * 100)) if unidade == "reais" else int(round(valor))
+
+
+def normalizar_produto(p, marcas_por_id, unidade="reais"):
     """Converte um produto da API para o formato simples usado pelo site."""
     if not isinstance(p, dict) or p.get("available") is False:
         return None
@@ -213,10 +219,12 @@ def normalizar_produto(p, marcas_por_id):
     if not opcao or not p.get("name") or not p.get("url") or p.get("id") is None:
         return None
     preco, preco_lista, op = opcao
-    if not isinstance(preco_lista, (int, float)) or preco_lista <= preco:
+    preco = _para_centavos(preco, unidade)
+    preco_lista = _para_centavos(preco_lista, unidade)
+    if not preco or preco <= 0:
+        return None
+    if preco_lista is None or preco_lista <= preco:
         preco_lista = None
-    else:
-        preco_lista = int(preco_lista)
 
     imagem = None
     for fonte in (p.get("images"), op.get("images")):

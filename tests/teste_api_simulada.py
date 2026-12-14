@@ -33,7 +33,7 @@ def produto(i, marca, nome, preco, lista, disponivel=True):
         "description": "<p>Descrição <b>em HTML</b></p>", "url": f"https://{marca}.example/p{i}",
         "images": [{"url": f"https://img.example/{i}.jpg"}],
         "options": [{"id": f"o{i}", "name": "padrão", "available": disponivel,
-                     "pricing": [{"price": preco, "listPrice": lista}], "images": []}],
+                     "pricing": [{"price": preco / 100, "listPrice": lista / 100}], "images": []}],
     }
 
 
@@ -44,6 +44,7 @@ PRODUTOS = [
     produto(4, "m3", "Camiseta (marca sem link liberado)", 5000, 9000),
     produto(5, "m2", "Produto indisponível", 1000, 2000, disponivel=False),
     produto(6, "m1", "Produto com desconto absurdo", 1000, 90000),
+    produto(7, "m1", "Pelúcia Mickey Mouse", 9900, 22900),
 ]
 LINKS_CRIADOS = []
 
@@ -106,7 +107,7 @@ def main():
     os.makedirs(os.path.join(projeto, "data"))
     cfg_path = os.path.join(projeto, "config.json")
     cfg = json.load(open(cfg_path, encoding="utf-8"))
-    cfg["lomadee"]["termos_de_busca"] = ["monitor", "air fryer", "camiseta", "teclado", "absurdo", "indisponível"]
+    cfg["lomadee"]["termos_de_busca"] = ["monitor", "air fryer", "camiseta", "teclado", "absurdo", "indisponível", "mouse"]
     cfg["telegram"]["desconto_minimo_pct"] = 15
     json.dump(cfg, open(cfg_path, "w", encoding="utf-8"), ensure_ascii=False)
 
@@ -129,6 +130,7 @@ def main():
     indice = open(os.path.join(saida, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(saida, "index.html")) else ""
     confere("Monitor Gamer 24 polegadas" in indice, "o monitor aparece no site")
     confere("Air Fryer 4L" in indice, "a air fryer aparece no site")
+    confere("Mickey" not in indice, "produto de palavra excluída (Mickey) ficou de fora")
     confere("Produto indisponível" not in indice, "produto indisponível ficou de fora")
     confere("sem link liberado" not in indice, "produto sem link de afiliado ficou de fora")
     confere("https://lmdee.test/p1-site" in indice, "o link de afiliado (mdasc=site) está no botão")

@@ -62,7 +62,7 @@ def buscar_produtos_reais(cfg, api, pasta_dados):
 
     produtos = []
     for p in brutos.values():
-        n = normalizar_produto(p, marcas_por_id)
+        n = normalizar_produto(p, marcas_por_id, lcfg.get("unidade_preco", "reais"))
         if n:
             produtos.append(n)
     return produtos
@@ -108,7 +108,7 @@ def principal():
     if not cfg:
         sys.exit("Não encontrei o config.json.")
     pasta_dados = os.path.join(RAIZ, "data")
-    historico = ler_json(os.path.join(pasta_dados, "historico.json"), {})
+    historico = ler_json(os.path.join(pasta_dados, "historico_v2.json"), {})
     links = ler_json(os.path.join(pasta_dados, "links.json"), {})
     postados = ler_json(os.path.join(pasta_dados, "postados.json"), {})
 
@@ -172,7 +172,7 @@ def principal():
         print("Telegram: sem TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID, pulei.")
 
     if not args.exemplo:
-        salvar_json(os.path.join(pasta_dados, "historico.json"), historico)
+        salvar_json(os.path.join(pasta_dados, "historico_v2.json"), historico)
         salvar_json(os.path.join(pasta_dados, "links.json"), links)
         salvar_json(os.path.join(pasta_dados, "postados.json"), postados)
     print("Pronto.")
