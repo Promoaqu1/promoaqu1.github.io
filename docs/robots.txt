@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://promoaqui.com.br/sitemap.xml
