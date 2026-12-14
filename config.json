@@ -1,0 +1,48 @@
+{
+  "site_nome": "PromoAqui",
+  "site_url": "https://promoaqui.com.br",
+  "dominio_proprio": "",
+  "site_descricao": "Ofertas e promoções selecionadas todos os dias, com preço e link direto para a loja.",
+  "aviso_publicidade": "Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.",
+  "email_contato": "",
+  "telegram_link_canal": "",
+  "tiktok_link": "",
+
+  "lomadee": {
+    "base_url": "https://api.lomadee.com.br",
+    "canal_nome": "",
+    "mdasc_site": "site",
+    "mdasc_telegram": "telegram",
+    "termos_de_busca": [
+      "monitor",
+      "teclado",
+      "mouse",
+      "headset",
+      "notebook",
+      "ssd",
+      "smart tv",
+      "fone de ouvido",
+      "console",
+      "cadeira gamer",
+      "ar condicionado",
+      "air fryer"
+    ],
+    "produtos_por_busca": 40,
+    "ids_de_marcas": []
+  },
+
+  "selecao": {
+    "max_produtos_no_site": 120,
+    "max_por_marca": 15,
+    "mostrar_sem_desconto": true,
+    "desconto_minimo_pct": 5,
+    "desconto_maximo_pct": 80
+  },
+
+  "telegram": {
+    "ativo": true,
+    "max_posts_por_execucao": 5,
+    "desconto_minimo_pct": 15,
+    "repetir_apos_dias": 7
+  }
+}
