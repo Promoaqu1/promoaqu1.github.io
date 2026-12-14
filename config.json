@@ -24,14 +24,24 @@
       "console",
       "cadeira gamer",
       "ar condicionado",
-      "air fryer"
+      "air fryer",
+      "ea sports fc",
+      "fifa",
+      "controle ps5",
+      "controle xbox",
+      "jogo ps5",
+      "camisa de futebol",
+      "chuteira",
+      "bola de futebol",
+      "tenis esportivo",
+      "garrafa esportiva"
     ],
     "produtos_por_busca": 40,
     "ids_de_marcas": [],
     "unidade_preco": "reais"
   },
   "selecao": {
-    "max_produtos_no_site": 120,
+    "max_produtos_no_site": 200,
     "max_por_marca": 15,
     "mostrar_sem_desconto": true,
     "desconto_minimo_pct": 5,
