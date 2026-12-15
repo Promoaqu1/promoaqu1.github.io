@@ -23,8 +23,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar o Pillow (para os vídeos)
-        run: pip install pillow
+      - name: Instalar o Pillow e o ffmpeg (para os vídeos)
+        run: |
+          pip install pillow
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Rodar o robô
         env:
@@ -35,8 +38,8 @@ jobs:
 
       - name: Salvar o site e os dados
         run: |
-          git config user.name "robo-promoaqui"
-          git config user.email "robo@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p data docs videos
           git add -A data docs videos
           git diff --cached --quiet || (git commit -m "Atualiza ofertas" && git push)
