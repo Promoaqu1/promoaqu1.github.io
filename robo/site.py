@@ -23,10 +23,12 @@ header.topo{background:#fff;border-bottom:1px solid var(--borda);position:sticky
 .filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
 .chip{border:1px solid var(--borda);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
 .chip.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.mais{display:block;margin:22px auto;padding:12px 28px;border:0;border-radius:10px;background:var(--cor);color:#fff;font-size:16px;cursor:pointer}
+#loja{max-width:260px}
 select{padding:8px 10px;border-radius:8px;border:1px solid var(--borda);font-size:14px;background:#fff;margin-left:auto}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0 40px}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.card .foto{display:block;background:#fff;aspect-ratio:4/3;overflow:hidden}.card img{width:100%;height:100%;object-fit:contain;padding:10px}
+.card .foto{display:block;position:relative;background:#eceff3;aspect-ratio:4/3;overflow:hidden}.card .foto::after{content:'Sem foto';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a94a3;font-size:14px}.card img{position:relative;z-index:1;background:#fff;width:100%;height:100%;object-fit:contain;padding:10px}
 .card .corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .loja{font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.4px}
 .nome{font-size:15px;font-weight:600;text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -48,16 +50,20 @@ JS = """
 (function(){
 var cards=[].slice.call(document.querySelectorAll('.card'));
 if(!cards.length)return;
-var q=document.getElementById('q'),ord=document.getElementById('ord'),marca='',vazio=document.getElementById('vazio');
-var grade=document.getElementById('grade');
+var q=document.getElementById('q'),ord=document.getElementById('ord'),loja=document.getElementById('loja'),vazio=document.getElementById('vazio');
+var grade=document.getElementById('grade'),mais=document.getElementById('mais');
+var PASSO=60,limite=PASSO;
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
-function aplicar(){
- var t=norm(q.value),n=0;
+function aplicar(zerar){
+ if(zerar)limite=PASSO;
+ var t=norm(q?q.value:''),m=loja?loja.value:'',n=0,vis=0;
  cards.forEach(function(c){
-  var ok=(!t||c.dataset.nome.indexOf(t)>-1)&&(!marca||c.dataset.marca===marca);
-  c.style.display=ok?'':'none';if(ok)n++;
+  var ok=(!t||c.dataset.nome.indexOf(t)>-1)&&(!m||c.dataset.marca===m);
+  if(ok){n++;if(vis<limite){c.style.display='';vis++;}else{c.style.display='none';}}
+  else{c.style.display='none';}
  });
  vazio.style.display=n?'none':'block';
+ if(mais){mais.style.display=n>vis?'block':'none';mais.textContent='Ver mais ofertas ('+(n-vis)+' restantes)';}
 }
 function ordenar(){
  var k=ord.value,arr=cards.slice();
@@ -67,14 +73,13 @@ function ordenar(){
   return a.dataset.ordem-b.dataset.ordem;
  });
  arr.forEach(function(c){grade.appendChild(c)});
+ aplicar(true);
 }
-q.addEventListener('input',aplicar);ord.addEventListener('change',ordenar);
-[].forEach.call(document.querySelectorAll('.chip'),function(b){
- b.addEventListener('click',function(){
-  [].forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});
-  b.classList.add('on');marca=b.dataset.marca||'';aplicar();
- });
-});
+if(q)q.addEventListener('input',function(){aplicar(true)});
+if(loja)loja.addEventListener('change',function(){aplicar(true)});
+if(ord)ord.addEventListener('change',ordenar);
+if(mais)mais.addEventListener('click',function(){limite+=PASSO;aplicar(false)});
+aplicar(true);
 })();
 """
 
@@ -166,9 +171,9 @@ def _card(p, ordem, historico, raiz=""):
 
 def _pagina_inicial(cfg, produtos, historico, exemplo):
     marcas = sorted({p["marca_nome"] for p in produtos})
-    chips = '<button class="chip on" data-marca="">Todas</button>' + "".join(
-        f'<button class="chip" data-marca="{e(m)}">{e(m)}</button>' for m in marcas
-    )
+    chips = '<select id="loja" aria-label="Loja"><option value="">Todas as lojas</option>' + "".join(
+        f'<option value="{e(m)}">{e(m)}</option>' for m in marcas
+    ) + "</select>"
     cartoes = "\n".join(_card(p, i, historico) for i, p in enumerate(produtos))
     agora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     corpo = f"""<main class="wrap">
@@ -177,6 +182,7 @@ def _pagina_inicial(cfg, produtos, historico, exemplo):
 <p class="nota">Atualizado em {agora} (horário de Brasília). Os links abaixo são de afiliado.</p>
 <div class="grade" id="grade">{cartoes}</div>
 <p class="vazio" id="vazio" style="display:none">Nenhuma oferta encontrada para essa busca.</p>
+<button class="mais" id="mais" type="button" style="display:none">Ver mais ofertas</button>
 </main><script>{JS}</script>"""
     return _pagina(
         cfg, f"{cfg['site_nome']}: ofertas e promoções do dia", cfg["site_descricao"],

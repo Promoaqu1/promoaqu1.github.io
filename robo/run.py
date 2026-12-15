@@ -12,8 +12,9 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 
-from . import envio_telegram, selecao, site
+from . import envio_telegram, selecao, site, video
 from .dados_exemplo import produtos_exemplo
 from .lomadee import ErroLomadee, Lomadee, normalizar_produto
 
@@ -34,7 +35,45 @@ def salvar_json(caminho, dados):
         json.dump(dados, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
-def buscar_produtos_reais(cfg, api, pasta_dados):
+def hoje_brasilia():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
+
+
+def varrer_catalogo(cfg, api, brutos):
+    """Percorre o catálogo da Lomadee página por página e junta tudo em `brutos` (por id)."""
+    ccfg = cfg.get("catalogo", {})
+    max_paginas = ccfg.get("max_paginas", 150)
+    max_seg = ccfg.get("max_minutos", 18) * 60
+    por_pagina = 100
+    inicio = time.monotonic()
+    novos = 0
+    for pagina in range(1, max_paginas + 1):
+        if time.monotonic() - inicio > max_seg:
+            print(f"  Varredura: parei por tempo na página {pagina}.")
+            break
+        try:
+            lista = api.produtos(limite=por_pagina, pagina=pagina)
+        except ErroLomadee as erro:
+            if erro.status in (401, 403):
+                raise
+            print(f"  Varredura: parei na página {pagina} ({erro}).")
+            break
+        if not lista:
+            print(f"  Varredura: fim do catálogo na página {pagina}.")
+            break
+        for p in lista:
+            pid = str(p.get("id"))
+            if pid not in brutos:
+                brutos[pid] = p
+                novos += 1
+        if pagina % 10 == 0:
+            print(f"  Varredura: {pagina} páginas, {novos} produtos novos até agora.")
+        if len(lista) < por_pagina:
+            break
+    print(f"  Varredura completa: {novos} produtos além das buscas.")
+
+
+def buscar_produtos_reais(cfg, api, pasta_dados, varrer=False):
     print("Buscando marcas...")
     marcas = api.marcas()
     marcas_por_id = {m["id"]: m for m in marcas if m.get("id")}
@@ -59,6 +98,10 @@ def buscar_produtos_reais(cfg, api, pasta_dados):
         print(f"  {len(lista)} produtos.")
         for p in lista:
             brutos[str(p.get("id"))] = p
+
+    if varrer:
+        print("Varrendo o catálogo inteiro...")
+        varrer_catalogo(cfg, api, brutos)
 
     produtos = []
     for p in brutos.values():
@@ -107,6 +150,7 @@ def principal():
     ap.add_argument("--exemplo", action="store_true", help="usa dados fictícios")
     ap.add_argument("--sem-telegram", action="store_true")
     ap.add_argument("--simular-telegram", action="store_true")
+    ap.add_argument("--sem-videos", action="store_true")
     ap.add_argument("--saida", default=os.path.join(RAIZ, "docs"), help="pasta do site")
     args = ap.parse_args()
 
@@ -118,6 +162,13 @@ def principal():
     links = ler_json(os.path.join(pasta_dados, "links.json"), {})
     postados = ler_json(os.path.join(pasta_dados, "postados.json"), {})
 
+    estado_cat = ler_json(os.path.join(pasta_dados, "catalogo_estado.json"), {})
+    vitrine = ler_json(os.path.join(pasta_dados, "vitrine.json"), [])
+    hoje = hoje_brasilia()
+    quer_varrer = bool(cfg.get("catalogo", {}).get("varredura_completa")) and (
+        estado_cat.get("ultima_varredura") != hoje.isoformat() or os.environ.get("FORCAR_VARREDURA")
+    )
+
     api = None
     if args.exemplo:
         print("MODO EXEMPLO: usando dados fictícios.")
@@ -127,7 +178,10 @@ def principal():
         try:
             base = os.environ.get("LOMADEE_BASE_URL") or cfg["lomadee"]["base_url"]
             api = Lomadee(os.environ.get("LOMADEE_API_KEY", "").strip(), base)
-            todos = buscar_produtos_reais(cfg, api, pasta_dados)
+            todos = buscar_produtos_reais(cfg, api, pasta_dados, varrer=quer_varrer)
+            if vitrine and not quer_varrer:
+                ids_novos = {p["id"] for p in todos}
+                todos += [p for p in vitrine if p["id"] not in ids_novos]
         except ErroLomadee as erro:
             sys.exit(f"ERRO: {erro}\nO site NÃO foi alterado.")
         if not todos:
@@ -135,23 +189,42 @@ def principal():
         print(f"{len(todos)} produtos utilizáveis no total.")
 
     selecao.neutralizar_descontos_suspeitos(todos, cfg["selecao"].get("desconto_maximo_pct", 80))
-    selecao.atualizar_historico(historico, todos)
-    escolhidos = selecao.selecionar(todos, cfg)
+    if not args.exemplo:
+        # Não gasta vaga do site com produtos cujo link a Lomadee já recusou (tenta de novo após 7 dias).
+        mdasc = cfg["lomadee"].get("mdasc_site")
+        bloqueados = set()
+        for chave, v in links.items():
+            pid, _, md = chave.partition("|")
+            if md == (mdasc or "") and not v.get("link"):
+                if (hoje - dt.date.fromisoformat(v["data"])).days < 7:
+                    bloqueados.add(pid)
+        todos = [p for p in todos if p["id"] not in bloqueados]
+    escolhidos = selecao.selecionar(todos, cfg, hoje)
+    selecionados = list(escolhidos)  # antes de filtrar por link
+    selecao.atualizar_historico(historico, escolhidos)
 
     if not args.exemplo:
         try:
             print("Gerando links de afiliado...")
-            com_link, sem_link = garantir_links(cfg, api, escolhidos, links, cfg["lomadee"].get("mdasc_site"))
+            com_link, sem_link = garantir_links(cfg, api, escolhidos, links, cfg["lomadee"].get("mdasc_site"),
+                                                  limite_novos=cfg["lomadee"].get("links_novos_por_execucao", 150))
         except ErroLomadee as erro:
             sys.exit(f"ERRO ao gerar links: {erro}\nO site NÃO foi alterado.")
         if sem_link:
-            print(f"  {len(sem_link)} produtos ficaram de fora por não ter link de afiliado liberado.")
+            print(f"  {len(sem_link)} produtos sem link por enquanto (entram nas próximas rodadas, ou a loja não libera link).")
         if not com_link:
             sys.exit("Nenhum produto conseguiu link de afiliado. O site NÃO foi alterado.")
         escolhidos = com_link
 
     print(f"Montando o site com {len(escolhidos)} ofertas...")
     site.gerar_site(cfg, escolhidos, historico, pasta=args.saida, exemplo=args.exemplo)
+
+    # -------------------------------------------------------------- Vídeos
+    if not args.exemplo and not args.sem_videos:
+        try:
+            video.gerar_videos(cfg, escolhidos, RAIZ)
+        except Exception as erro:  # vídeo nunca pode derrubar o site
+            print(f"Vídeos: erro inesperado, pulei ({erro}).")
 
     # ------------------------------------------------------------ Telegram
     tg = cfg.get("telegram", {})
@@ -179,7 +252,22 @@ def principal():
 
     if not args.exemplo:
         salvar_json(os.path.join(pasta_dados, "historico_v2.json"), historico)
+        # Limpa links antigos de produtos que saíram do site (mais de 14 dias).
+        ativos = {p["id"] for p in escolhidos}
+        corte = (hoje - dt.timedelta(days=14)).isoformat()
+        for chave in [k for k, v in links.items() if k.split("|")[0] not in ativos and v.get("data", "") < corte]:
+            del links[chave]
         salvar_json(os.path.join(pasta_dados, "links.json"), links)
+        if quer_varrer and selecionados:
+            # Guarda os escolhidos (sem o link, que é recriado do cache) como base do dia.
+            leves = []
+            for p in selecionados:
+                q = {k: v for k, v in p.items() if k != "link"}
+                q["descricao"] = (q.get("descricao") or "")[:400]
+                leves.append(q)
+            salvar_json(os.path.join(pasta_dados, "vitrine.json"), leves)
+            estado_cat["ultima_varredura"] = hoje.isoformat()
+            salvar_json(os.path.join(pasta_dados, "catalogo_estado.json"), estado_cat)
         salvar_json(os.path.join(pasta_dados, "postados.json"), postados)
     print("Pronto.")
 

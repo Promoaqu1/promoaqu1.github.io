@@ -50,10 +50,22 @@ def neutralizar_descontos_suspeitos(produtos, desconto_maximo_pct):
             p["preco_lista"] = None
 
 
-def selecionar(produtos, cfg):
+def selecionar(produtos, cfg, hoje=None):
+    """Escolhe os produtos do site.
+
+    - Uma parte (destaques) vai pelos maiores descontos / maior comissão.
+    - O resto é preenchido em rodízio entre as lojas, com uma ordem embaralhada
+      que muda a cada dia, para o site ter variedade e renovar sempre.
+    """
+    import random
+
     sel = cfg["selecao"]
     minimo = sel.get("desconto_minimo_pct", 0)
     aceita_sem = sel.get("mostrar_sem_desconto", True)
+    maximo = sel.get("max_produtos_no_site", 120)
+    por_loja = sel.get("max_por_marca", 15)
+    pct_destaque = sel.get("pct_destaques", 35)
+    hoje = hoje or dt.date.today()
 
     proibidas = [_sem_acento(x) for x in sel.get("excluir_palavras", []) if x]
 
@@ -70,17 +82,49 @@ def selecionar(produtos, cfg):
         ganho = p["preco"] * (p.get("comissao_pct") or 0) / 100  # centavos por venda
         candidatos.append((d, ganho, p))
 
-    # Maior desconto primeiro; em empate, quem rende mais comissão.
+    # Destaques: maior desconto primeiro; em empate, quem rende mais comissão.
     candidatos.sort(key=lambda t: (t[0], t[1]), reverse=True)
 
     por_marca = {}
-    escolhidos = []
-    for d, _, p in candidatos:
+    escolhidos, ids = [], set()
+
+    def pegar(p):
         n = por_marca.get(p["marca_id"], 0)
-        if n >= sel.get("max_por_marca", 15):
-            continue
+        if n >= por_loja or p["id"] in ids:
+            return False
         por_marca[p["marca_id"]] = n + 1
+        ids.add(p["id"])
         escolhidos.append(p)
-        if len(escolhidos) >= sel.get("max_produtos_no_site", 120):
+        return True
+
+    n_destaque = max(1, maximo * pct_destaque // 100)
+    for _, _, p in candidatos:
+        if len(escolhidos) >= n_destaque:
             break
+        pegar(p)
+
+    # Resto: rodízio entre lojas, embaralhado com a data como semente.
+    rnd = random.Random(hoje.toordinal())
+    filas = {}
+    for _, _, p in candidatos:
+        if p["id"] not in ids:
+            filas.setdefault(p["marca_id"], []).append(p)
+    for fila in filas.values():
+        rnd.shuffle(fila)
+    ordem_lojas = sorted(filas, key=lambda m: str(m))
+    rnd.shuffle(ordem_lojas)
+    while len(escolhidos) < maximo and any(filas.values()):
+        for m in ordem_lojas:
+            fila = filas[m]
+            while fila and not pegar(fila[0]):
+                fila.pop(0)
+                if por_marca.get(m, 0) >= por_loja:
+                    fila.clear()
+            if fila:
+                fila.pop(0)
+                if len(escolhidos) >= maximo:
+                    break
+
+    # Na vitrine, quem tem desconto real aparece primeiro.
+    escolhidos.sort(key=lambda p: desconto_pct(p), reverse=True)
     return escolhidos
