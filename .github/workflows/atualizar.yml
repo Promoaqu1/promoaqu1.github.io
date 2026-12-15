@@ -1,10 +1,9 @@
-
 name: Atualizar ofertas
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
-  workflow_dispatch:
+    - cron: "17 */3 * * *"   # a cada 3 horas
+  workflow_dispatch:          # permite rodar na mão pelo botão "Run workflow"
 
 permissions:
   contents: write
@@ -16,13 +15,16 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Instalar o Pillow (para os vídeos)
+        run: pip install pillow
 
       - name: Rodar o robô
         env:
@@ -35,5 +37,6 @@ jobs:
         run: |
           git config user.name "robo-promoaqui"
           git config user.email "robo@users.noreply.github.com"
-          git add -A data docs
+          mkdir -p data docs videos
+          git add -A data docs videos
           git diff --cached --quiet || (git commit -m "Atualiza ofertas" && git push)
