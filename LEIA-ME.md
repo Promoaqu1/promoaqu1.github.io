@@ -1,4 +1,4 @@
-# PromoAqui: site de ofertas que se atualiza sozinho
+# Max Promoção: site de ofertas que se atualiza sozinho
 
 O que este projeto faz, em uma frase: a cada 3 horas, um robô busca produtos na Lomadee, gera seus links de afiliado, atualiza o site e posta as melhores ofertas no seu canal do Telegram.
 

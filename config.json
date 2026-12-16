@@ -1,11 +1,12 @@
 {
-  "site_nome": "PromoAqui",
-  "site_url": "https://promoaqu1.github.io",
-  "dominio_proprio": "",
+  "site_nome": "Max Promoção",
+  "site_url": "https://www.maxpromocao.com.br",
+  "dominio_proprio": "www.maxpromocao.com.br",
   "site_descricao": "Ofertas e promoções selecionadas todos os dias, com preço e link direto para a loja.",
   "aviso_publicidade": "Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.",
   "email_contato": "",
   "telegram_link_canal": "",
+  "whatsapp_link": "",
   "tiktok_link": "",
   "lomadee": {
     "base_url": "https://api.lomadee.com.br",
