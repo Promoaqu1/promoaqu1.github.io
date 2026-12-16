@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://promoaqu1.github.io/sitemap.xml
+Sitemap: https://www.maxpromocao.com.br/sitemap.xml

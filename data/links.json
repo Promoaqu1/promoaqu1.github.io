@@ -4289,6 +4289,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "40622828|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "40628|site": {
   "data": "2026-12-15",
   "link": null,
@@ -4354,6 +4359,11 @@
   "link": null,
   "motivo": "Pedido recusado (404): {\"success\":false,\"message\":\"Organization with ID 9200aad8-9dc6-4902-82ca-4200cf81ddc7 not found\",\"code\":\"NOT_FOUND\"}"
  },
+ "41309839|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "41309870|site": {
   "data": "2026-12-15",
   "link": null,
@@ -4374,6 +4384,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "41727072|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "41727153|site": {
   "data": "2026-12-15",
   "link": null,
@@ -4386,6 +4401,11 @@
  },
  "41727327|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "41727362|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -4494,6 +4514,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "42101386|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "42101725|site": {
   "data": "2026-12-16",
   "link": null,
@@ -4521,6 +4546,11 @@
  },
  "42130885|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "42130924|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -4614,6 +4644,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "42912856|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "42912949|site": {
   "data": "2026-12-16",
   "link": null,
@@ -4669,6 +4704,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "43279415|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "43279461|site": {
   "data": "2026-12-15",
   "link": null,
@@ -4701,6 +4741,11 @@
  },
  "43280770|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "43280772|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -4741,6 +4786,11 @@
  },
  "43331397|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "43331401|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -4806,6 +4856,11 @@
  },
  "43536113|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "43540421|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -4984,6 +5039,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "44252205|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "44252209|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5104,6 +5164,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "44288292|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "44288296|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5129,6 +5194,16 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "44288506|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "44288508|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "44288518|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5136,6 +5211,11 @@
  },
  "44288521|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "44288523|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5204,6 +5284,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "44352242|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "44352266|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5220,6 +5305,11 @@
   "motivo": "Organization approval is required to generate links."
  },
  "44356000|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "44356410|site": {
   "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
@@ -5349,8 +5439,18 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45040799|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "4505|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45077398|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5381,6 +5481,11 @@
  },
  "45077829|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45077838|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5434,6 +5539,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45082012|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "45082050|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5451,6 +5561,11 @@
  },
  "45097512|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45098613|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5529,6 +5644,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45156181|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "45156218|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5556,6 +5676,11 @@
  },
  "45158861|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45158875|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5594,8 +5719,18 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45340483|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "45340507|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45340513|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5689,6 +5824,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45702319|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "45702369|site": {
   "data": "2026-12-16",
   "link": null,
@@ -5729,6 +5869,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "45702783|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "45702803|site": {
   "data": "2026-12-16",
   "link": null,
@@ -5751,6 +5896,11 @@
  },
  "45713745|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "45713758|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5904,6 +6054,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "46117293|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "46124296|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5919,6 +6074,11 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "46127905|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "46127988|site": {
   "data": "2026-12-15",
   "link": null,
@@ -5926,6 +6086,11 @@
  },
  "46136123|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46136392|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -5966,6 +6131,11 @@
  },
  "46253579|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46253588|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -6011,6 +6181,11 @@
  },
  "46260575|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46260582|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -6069,6 +6244,16 @@
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
+ "46532779|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46532799|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
  "46532806|site": {
   "data": "2026-12-15",
   "link": null,
@@ -6091,6 +6276,16 @@
  },
  "46547476|site": {
   "data": "2026-12-15",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46547493|site": {
+  "data": "2026-12-16",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46547952|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
@@ -6216,6 +6411,11 @@
  },
  "46816941|site": {
   "data": "2026-12-14",
+  "link": null,
+  "motivo": "Organization approval is required to generate links."
+ },
+ "46896638|site": {
+  "data": "2026-12-16",
   "link": null,
   "motivo": "Organization approval is required to generate links."
  },
