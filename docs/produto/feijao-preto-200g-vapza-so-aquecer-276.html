@@ -69,6 +69,15 @@ main.wrap{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:colum
 .pct{background:#123821;color:var(--verde3);font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}
 .tag{border:1px solid var(--borda);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--txt2)}
 .tag.menor{border-color:var(--verdeborda);color:var(--verde3)}
+.carrossel{position:relative;display:grid}
+.carrossel .destaque{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.carrossel .destaque.ativo{opacity:1;visibility:visible}
+.carrossel .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--borda);background:rgba(11,13,12,.85);color:var(--txt);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.carrossel .seta:hover{border-color:var(--verde);color:var(--verde)}
+.carrossel .ant{left:-14px}.carrossel .prox{right:-14px}
+.pontos{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.pontos button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--borda);cursor:pointer;transition:width .3s,background .3s}
+.pontos button.on{width:26px;background:var(--verde)}
 
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .barra h2{margin:0;font-size:24px;font-weight:700}
@@ -80,7 +89,7 @@ select{background:var(--card);color:var(--txt);border:1px solid var(--borda);bor
 .card .cab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--suave)}
 .card .cab b{color:var(--txt2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .foto{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;background:#fff;overflow:hidden}
-.card .foto::after{content:'Sem foto';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
+.card .foto::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
 .card .foto img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff}
 .card .off{position:absolute;z-index:2;top:8px;left:8px;background:var(--verde);color:#0B0D0C;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px}
 .card h3{margin:0;font-size:15px;font-weight:500;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -108,6 +117,7 @@ footer{border-top:1px solid var(--borda2);font-size:13px;color:var(--riscado)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer p{margin:0;max-width:640px}footer b{color:var(--txt)}
 @media(max-width:720px){
+.carrossel .seta{display:none}
 .destaque{padding:16px}.destaque .foto{min-height:200px;max-height:240px}.destaque .foto img{max-height:240px}
 .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .loja-chip,.cat-chip,.ver-lojas{flex:none}
@@ -133,30 +143,30 @@ nav.menu{display:none}.logo .mp{font-size:30px}.logo .nome{font-size:19px}
 <div class="precos"><span class="preco-grande">R$ 11,90</span></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag menor">Menor preço que vimos</span><span class="tag">Menor preço registrado aqui: R$ 11,90</span></div>
 <div><a class="btn" style="font-size:16px;padding:14px 28px" href="https://lmdee.link/xe4OYg0Skvnd?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta na loja</a></div>
-<p class="nota">Preço visto em 17/12/2026. Pode mudar a qualquer momento: confirme na loja. Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.</p>
+<p class="nota">Preço visto em 18/12/2026. Pode mudar a qualquer momento: confirme na loja. Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.</p>
 <p class="desc">Feijão Preto Vapza: A Mesma Praticidade, Agora com Nova Embalagem! Simplifique sua vida na cozinha com o Feijão Preto Vapza, agora de cara nova! Mantendo a mesma qualidade, ele continua sendo preparado com carinho, cozido a vapor e embalado a vácuo para garantir o frescor e o…</p>
 </div></section>
 <section><div class="barra"><h2 class="titulo" style="font-size:20px">Mais ofertas de Alimentos</h2></div><div class="grade"><article class="card" data-nome="kit 12 seletas de legumes cozidas no vapor 500g vapza" data-marca="Vapza Alimentos" data-cat="Alimentos" data-preco="14196" data-desc="30" data-ordem="0">
 <div class="cab"><b>Vapza Alimentos</b><span>Alimentos</span></div>
-<a class="foto" href="../produto/kit-12-seletas-de-legumes-cozidas-no-vapor-500g-vapza-270.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157171/Kit-12-Seletas-de-Legumes-Cozidas-no-Vapor-500G-Vapza.png?v=639289043117600000" alt="Kit 12 Seletas de Legumes Cozidas no Vapor 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-30%</span></a>
+<a class="foto" href="../produto/kit-12-seletas-de-legumes-cozidas-no-vapor-500g-vapza-270.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157171/Kit-12-Seletas-de-Legumes-Cozidas-no-Vapor-500G-Vapza.png?v=639289043117600000" alt="Kit 12 Seletas de Legumes Cozidas no Vapor 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-30%</span></a>
 <h3><a href="../produto/kit-12-seletas-de-legumes-cozidas-no-vapor-500g-vapza-270.html">Kit 12 Seletas de Legumes Cozidas no Vapor 500G Vapza</a></h3>
 <div><div class="antigo">R$ 202,80</div><div class="preco">R$ 141,96</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/iZvHSmP8v3k8?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="kit 12 feijoes preto 500g vapza" data-marca="Vapza Alimentos" data-cat="Alimentos" data-preco="16224" data-desc="20" data-ordem="1">
 <div class="cab"><b>Vapza Alimentos</b><span>Alimentos</span></div>
-<a class="foto" href="../produto/kit-12-feijoes-preto-500g-vapza-187.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157157/Kit%2012%20Feijoes%20Preto%20500G%20Vapza.png?v=639209408216600000" alt="Kit 12 Feijões Preto 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-20%</span></a>
+<a class="foto" href="../produto/kit-12-feijoes-preto-500g-vapza-187.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157157/Kit%2012%20Feijoes%20Preto%20500G%20Vapza.png?v=639209408216600000" alt="Kit 12 Feijões Preto 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-20%</span></a>
 <h3><a href="../produto/kit-12-feijoes-preto-500g-vapza-187.html">Kit 12 Feijões Preto 500G Vapza</a></h3>
 <div><div class="antigo">R$ 202,80</div><div class="preco">R$ 162,24</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/KV16KaUjeVCM?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="kit 12 feijoes carioca 500g vapza" data-marca="Vapza Alimentos" data-cat="Alimentos" data-preco="16224" data-desc="20" data-ordem="2">
 <div class="cab"><b>Vapza Alimentos</b><span>Alimentos</span></div>
-<a class="foto" href="../produto/kit-12-feijoes-carioca-500g-vapza-188.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157158/Kit%2012%20Feijoes%20Carioca%20500G%20Vapza.png?v=639209408617800000" alt="Kit 12 Feijões Carioca 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-20%</span></a>
+<a class="foto" href="../produto/kit-12-feijoes-carioca-500g-vapza-188.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157158/Kit%2012%20Feijoes%20Carioca%20500G%20Vapza.png?v=639209408617800000" alt="Kit 12 Feijões Carioca 500G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-20%</span></a>
 <h3><a href="../produto/kit-12-feijoes-carioca-500g-vapza-188.html">Kit 12 Feijões Carioca 500G Vapza</a></h3>
 <div><div class="antigo">R$ 202,80</div><div class="preco">R$ 162,24</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/16WKTmpRlwDM?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="kit com 12 quinoas branca organicas 250g vapza" data-marca="Vapza Alimentos" data-cat="Alimentos" data-preco="10464" data-desc="20" data-ordem="3">
 <div class="cab"><b>Vapza Alimentos</b><span>Alimentos</span></div>
-<a class="foto" href="../produto/kit-com-12-quinoas-branca-organicas-250g-vapza-228.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157182/Kit%20com%2012%20Quinoas%20Branca%20Organicas%20250G%20Vapza.png?v=639209424327000000" alt="Kit com 12 Quinoas Branca Orgânicas 250G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-20%</span></a>
+<a class="foto" href="../produto/kit-com-12-quinoas-branca-organicas-250g-vapza-228.html"><img src="https://vapza.vteximg.com.br/arquivos/ids/157182/Kit%20com%2012%20Quinoas%20Branca%20Organicas%20250G%20Vapza.png?v=639209424327000000" alt="Kit com 12 Quinoas Branca Orgânicas 250G Vapza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-20%</span></a>
 <h3><a href="../produto/kit-com-12-quinoas-branca-organicas-250g-vapza-228.html">Kit com 12 Quinoas Branca Orgânicas 250G Vapza</a></h3>
 <div><div class="antigo">R$ 130,80</div><div class="preco">R$ 104,64</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/pWafE7euDpdE?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>

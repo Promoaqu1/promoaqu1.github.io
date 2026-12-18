@@ -69,6 +69,15 @@ main.wrap{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:colum
 .pct{background:#123821;color:var(--verde3);font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}
 .tag{border:1px solid var(--borda);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--txt2)}
 .tag.menor{border-color:var(--verdeborda);color:var(--verde3)}
+.carrossel{position:relative;display:grid}
+.carrossel .destaque{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.carrossel .destaque.ativo{opacity:1;visibility:visible}
+.carrossel .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--borda);background:rgba(11,13,12,.85);color:var(--txt);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.carrossel .seta:hover{border-color:var(--verde);color:var(--verde)}
+.carrossel .ant{left:-14px}.carrossel .prox{right:-14px}
+.pontos{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.pontos button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--borda);cursor:pointer;transition:width .3s,background .3s}
+.pontos button.on{width:26px;background:var(--verde)}
 
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .barra h2{margin:0;font-size:24px;font-weight:700}
@@ -80,7 +89,7 @@ select{background:var(--card);color:var(--txt);border:1px solid var(--borda);bor
 .card .cab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--suave)}
 .card .cab b{color:var(--txt2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .foto{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;background:#fff;overflow:hidden}
-.card .foto::after{content:'Sem foto';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
+.card .foto::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
 .card .foto img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff}
 .card .off{position:absolute;z-index:2;top:8px;left:8px;background:var(--verde);color:#0B0D0C;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px}
 .card h3{margin:0;font-size:15px;font-weight:500;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -108,6 +117,7 @@ footer{border-top:1px solid var(--borda2);font-size:13px;color:var(--riscado)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer p{margin:0;max-width:640px}footer b{color:var(--txt)}
 @media(max-width:720px){
+.carrossel .seta{display:none}
 .destaque{padding:16px}.destaque .foto{min-height:200px;max-height:240px}.destaque .foto img{max-height:240px}
 .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .loja-chip,.cat-chip,.ver-lojas{flex:none}
@@ -133,30 +143,30 @@ nav.menu{display:none}.logo .mp{font-size:30px}.logo .nome{font-size:19px}
 <div class="precos"><span class="preco-grande">R$ 239,90</span></div>
 
 <div><a class="btn" style="font-size:16px;padding:14px 28px" href="https://lmdee.link/FtvjTyrs1Srs?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta na loja</a></div>
-<p class="nota">Preço visto em 17/12/2026. Pode mudar a qualquer momento: confirme na loja. Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.</p>
+<p class="nota">Preço visto em 18/12/2026. Pode mudar a qualquer momento: confirme na loja. Publicidade: este site recebe comissão por compras feitas pelos links, sem custo extra para você.</p>
 <p class="desc">Tênis couro elástico liso O Tênis couro elástico liso é um clássico Soulier que combina praticidade e conforto. Confeccionado em couro floater, possui atacador de elástico achatado que facilita o calce. Com palmilha forrada e solado macio, o Tênis couro elástico liso é ideal…</p>
 </div></section>
 <section><div class="barra"><h2 class="titulo" style="font-size:20px">Mais ofertas de Moda</h2></div><div class="grade"><article class="card" data-nome="blusa feminina manga longa plus size secret glam preto" data-marca="Rovitex" data-cat="Moda" data-preco="2399" data-desc="80" data-ordem="0">
 <div class="cab"><b>Rovitex</b><span>Moda</span></div>
-<a class="foto" href="../produto/blusa-feminina-manga-longa-plus-size-secret-glam-preto-75957.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/2576414/S01740-7539-00.jpg?v=639062368120800000" alt="Blusa Feminina Manga Longa Plus Size Secret Glam Preto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-80%</span></a>
+<a class="foto" href="../produto/blusa-feminina-manga-longa-plus-size-secret-glam-preto-75957.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/2576414/S01740-7539-00.jpg?v=639062368120800000" alt="Blusa Feminina Manga Longa Plus Size Secret Glam Preto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-80%</span></a>
 <h3><a href="../produto/blusa-feminina-manga-longa-plus-size-secret-glam-preto-75957.html">Blusa Feminina Manga Longa Plus Size Secret Glam Preto</a></h3>
 <div><div class="antigo">R$ 119,99</div><div class="preco">R$ 23,99</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/dr86RWH89jVq?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="regata com gola alta ribana algodao basica select preto" data-marca="Rovitex" data-cat="Moda" data-preco="1999" data-desc="75" data-ordem="1">
 <div class="cab"><b>Rovitex</b><span>Moda</span></div>
-<a class="foto" href="../produto/regata-com-gola-alta-ribana-algodao-basica-select-preto-75629.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5137940/7121904-7539-00.jpg.jpg?v=639247353086430000" alt="Regata Com Gola Alta Ribana Algodão Básica Select Preto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-75%</span></a>
+<a class="foto" href="../produto/regata-com-gola-alta-ribana-algodao-basica-select-preto-75629.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5137940/7121904-7539-00.jpg.jpg?v=639247353086430000" alt="Regata Com Gola Alta Ribana Algodão Básica Select Preto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-75%</span></a>
 <h3><a href="../produto/regata-com-gola-alta-ribana-algodao-basica-select-preto-75629.html">Regata Com Gola Alta Ribana Algodão Básica Select Preto</a></h3>
 <div><div class="antigo">R$ 79,99</div><div class="preco">R$ 19,99</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/EQeqyQDMQQma?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="polo masculina piquet basica select branco" data-marca="Rovitex" data-cat="Moda" data-preco="2499" data-desc="72" data-ordem="2">
 <div class="cab"><b>Rovitex</b><span>Moda</span></div>
-<a class="foto" href="../produto/polo-masculina-piquet-basica-select-branco-83307.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5409921/400069-0001-00.jpg.jpg?v=639280185359730000" alt="Polo Masculina Piquet Básica Select Branco" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-72%</span></a>
+<a class="foto" href="../produto/polo-masculina-piquet-basica-select-branco-83307.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5409921/400069-0001-00.jpg.jpg?v=639280185359730000" alt="Polo Masculina Piquet Básica Select Branco" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-72%</span></a>
 <h3><a href="../produto/polo-masculina-piquet-basica-select-branco-83307.html">Polo Masculina Piquet Básica Select Branco</a></h3>
 <div><div class="antigo">R$ 89,99</div><div class="preco">R$ 24,99</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/n0bM5J3purNd?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
 </article><article class="card" data-nome="polo feminina piquet basica select branco" data-marca="Rovitex" data-cat="Moda" data-preco="2499" data-desc="72" data-ordem="3">
 <div class="cab"><b>Rovitex</b><span>Moda</span></div>
-<a class="foto" href="../produto/polo-feminina-piquet-basica-select-branco-83305.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5409555/410760-0001-00.jpg.jpg?v=639280169688600000" alt="Polo Feminina Piquet Básica Select Branco" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="off">-72%</span></a>
+<a class="foto" href="../produto/polo-feminina-piquet-basica-select-branco-83305.html"><img src="https://rovitex.vteximg.com.br/arquivos/ids/5409555/410760-0001-00.jpg.jpg?v=639280169688600000" alt="Polo Feminina Piquet Básica Select Branco" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';var c=this.closest('.card');if(c){c.classList.add('quebrado');c.style.display='none';if(window.mpRefiltrar)window.mpRefiltrar()}"><span class="off">-72%</span></a>
 <h3><a href="../produto/polo-feminina-piquet-basica-select-branco-83305.html">Polo Feminina Piquet Básica Select Branco</a></h3>
 <div><div class="antigo">R$ 89,99</div><div class="preco">R$ 24,99</div><span class="menor">Menor preço que vimos</span></div>
 <a class="btn" href="https://lmdee.link/qWhweuge6yA0?mdasc=site" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
