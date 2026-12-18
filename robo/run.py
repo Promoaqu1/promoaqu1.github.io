@@ -20,6 +20,9 @@ from .lomadee import ErroLomadee, Lomadee, normalizar_produto
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Lojas que estão ativas hoje na Lomadee (preenchido a cada rodada).
+MARCAS_ATIVAS = set()
+
 
 def ler_json(caminho, padrao):
     try:
@@ -78,6 +81,8 @@ def buscar_produtos_reais(cfg, api, pasta_dados, varrer=False):
     marcas = api.marcas()
     marcas_por_id = {m["id"]: m for m in marcas if m.get("id")}
     print(f"  {len(marcas_por_id)} marcas encontradas.")
+    MARCAS_ATIVAS.clear()
+    MARCAS_ATIVAS.update(marcas_por_id)
 
     lcfg = cfg["lomadee"]
     brutos = {}
@@ -184,6 +189,13 @@ def principal():
                 todos += [p for p in vitrine if p["id"] not in ids_novos]
         except ErroLomadee as erro:
             sys.exit(f"ERRO: {erro}\nO site NÃO foi alterado.")
+        if MARCAS_ATIVAS:
+            # Produto de loja que saiu da Lomadee (ou desativou o programa) tem link que não funciona
+            # ("brand is disabled"). No site essas apareciam como "Outras lojas". Ficam de fora.
+            antes = len(todos)
+            todos = [p for p in todos if p.get("marca_id") in MARCAS_ATIVAS]
+            if antes != len(todos):
+                print(f"  Tirei {antes - len(todos)} produtos de lojas desativadas na Lomadee.")
         if not todos:
             sys.exit("Nenhum produto utilizável foi encontrado. O site NÃO foi alterado.")
         print(f"{len(todos)} produtos utilizáveis no total.")
