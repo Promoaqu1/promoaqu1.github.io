@@ -88,13 +88,6 @@
     "desconto_minimo_pct": 5,
     "desconto_maximo_pct": 80,
     "excluir_palavras": [
-      "pelucia",
-      "mickey",
-      "minnie",
-      "disney",
-      "livro",
-      "revista",
-      "quadrinho",
       "cafe zumbi"
     ],
     "pct_destaques": 35
