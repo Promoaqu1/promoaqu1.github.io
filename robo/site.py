@@ -11,6 +11,9 @@ import json
 import os
 import re
 import unicodedata
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from .selecao import desconto_pct, resumo_historico
 
@@ -83,6 +86,15 @@ main.wrap{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:colum
 .pct{background:#123821;color:var(--verde3);font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}
 .tag{border:1px solid var(--borda);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--txt2)}
 .tag.menor{border-color:var(--verdeborda);color:var(--verde3)}
+.carrossel{position:relative;display:grid}
+.carrossel .destaque{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.carrossel .destaque.ativo{opacity:1;visibility:visible}
+.carrossel .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--borda);background:rgba(11,13,12,.85);color:var(--txt);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.carrossel .seta:hover{border-color:var(--verde);color:var(--verde)}
+.carrossel .ant{left:-14px}.carrossel .prox{right:-14px}
+.pontos{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.pontos button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--borda);cursor:pointer;transition:width .3s,background .3s}
+.pontos button.on{width:26px;background:var(--verde)}
 
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .barra h2{margin:0;font-size:24px;font-weight:700}
@@ -94,7 +106,7 @@ select{background:var(--card);color:var(--txt);border:1px solid var(--borda);bor
 .card .cab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--suave)}
 .card .cab b{color:var(--txt2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .foto{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;background:#fff;overflow:hidden}
-.card .foto::after{content:'Sem foto';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
+.card .foto::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A847F;font-size:13px;background:var(--card2)}
 .card .foto img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff}
 .card .off{position:absolute;z-index:2;top:8px;left:8px;background:var(--verde);color:#0B0D0C;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px}
 .card h3{margin:0;font-size:15px;font-weight:500;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -122,6 +134,7 @@ footer{border-top:1px solid var(--borda2);font-size:13px;color:var(--riscado)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer p{margin:0;max-width:640px}footer b{color:var(--txt)}
 @media(max-width:720px){
+.carrossel .seta{display:none}
 .destaque{padding:16px}.destaque .foto{min-height:200px;max-height:240px}.destaque .foto img{max-height:240px}
 .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .loja-chip,.cat-chip,.ver-lojas{flex:none}
@@ -133,12 +146,40 @@ nav.menu{display:none}.logo .mp{font-size:30px}.logo .nome{font-size:19px}
 
 JS = """
 (function(){
+var car=document.getElementById('carrossel');
+if(!car)return;
+var slides=[].slice.call(car.querySelectorAll('.destaque')),pontos=document.getElementById('pontos'),i=0,timer=null;
+function vivos(){return slides.filter(function(s){return !s.classList.contains('quebrado')})}
+function montarPontos(){
+ if(!pontos)return;pontos.innerHTML='';
+ vivos().forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Oferta '+(k+1));b.addEventListener('click',function(){mostrar(k);reiniciar()});pontos.appendChild(b)});
+}
+function mostrar(n){
+ var v=vivos();if(!v.length){car.parentNode.style.display='none';return}
+ i=(n+v.length)%v.length;
+ slides.forEach(function(s){s.classList.remove('ativo')});v[i].classList.add('ativo');
+ if(pontos)[].slice.call(pontos.children).forEach(function(b,k){b.classList.toggle('on',k===i)});
+ var setas=car.querySelectorAll('.seta');[].forEach.call(setas,function(b){b.style.display=v.length>1?'':'none'});
+}
+function reiniciar(){clearInterval(timer);timer=setInterval(function(){mostrar(i+1)},5000)}
+window.mpSlideQuebrado=function(img){var s=img.closest('.destaque');if(!s)return;var era=s.classList.contains('ativo');s.classList.add('quebrado');montarPontos();mostrar(era?i:Math.min(i,vivos().length-1))};
+car.querySelector('.ant').addEventListener('click',function(){mostrar(i-1);reiniciar()});
+car.querySelector('.prox').addEventListener('click',function(){mostrar(i+1);reiniciar()});
+car.addEventListener('mouseenter',function(){clearInterval(timer)});
+car.addEventListener('mouseleave',reiniciar);
+var x0=null;
+car.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});
+car.addEventListener('touchend',function(ev){if(x0===null)return;var dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){mostrar(dx<0?i+1:i-1);reiniciar()}x0=null});
+montarPontos();mostrar(0);reiniciar();
+})();
+(function(){
 var cards=[].slice.call(document.querySelectorAll('#grade .card'));
 if(!cards.length)return;
 var q=document.getElementById('q'),ord=document.getElementById('ord'),vazio=document.getElementById('vazio');
 var grade=document.getElementById('grade'),mais=document.getElementById('mais'),cont=document.getElementById('cont');
 var lojaChips=[].slice.call(document.querySelectorAll('.loja-chip')),catChips=[].slice.call(document.querySelectorAll('.cat-chip'));
 var PASSO=60,limite=PASSO,loja='',cat='';
+window.mpRefiltrar=function(){cards=cards.filter(function(c){return !c.classList.contains('quebrado')});aplicar(false)};
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
 function marcar(lista,attr,valor){lista.forEach(function(b){var on=b.getAttribute(attr)===valor;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 function aplicar(zerar){
@@ -175,8 +216,14 @@ aplicar(true);
 })();
 """
 
-# Categorias do site: a primeira regra que bater vale. As palavras são
-# procuradas no nome do produto e na categoria que a loja informa (sem acento).
+# Categorias do site.
+# Como funciona: primeiro olhamos o NOME do produto (é o que diz o que ele é de
+# verdade). Só se o nome não bater com nada é que usamos a categoria que a loja
+# informa. Antes, a categoria da loja vinha junto e "ganhava" do nome: por isso
+# uma bicicleta da Friopeças (loja de "Eletrodomésticos") ia parar em Eletros.
+# As palavras são comparadas sem acento e também valem no plural (cadeira/cadeiras).
+# A primeira regra que bater vale, então a ordem importa.
+
 # Lojas que só vendem um tipo de produto: a categoria vem direto da loja.
 LOJA_CATEGORIA = {
     "livrarias curitiba": "Livros",
@@ -185,30 +232,126 @@ LOJA_CATEGORIA = {
     "promofarma": "Beleza e Saúde",
     "vapza alimentos": "Alimentos",
     "amakha paris": "Beleza e Saúde",
+    "nutribullet": "Eletrodomésticos",
+    "hunter fan": "Eletrodomésticos",
 }
 
-# Regras que precisam vir antes das outras (ex.: "Arandela Xbox" é luminária, não videogame).
+# Regras que precisam vir antes das outras.
 ANTES = [
-    ("Casa", ["arandela", "luminaria", "lampada", "plafon", "pendente"]),
-    ("Beleza e Saúde", ["comprimido", "comprimidos", "generico", "cmp", "protein", "proteina", "nutridrink", "sombra", "sombras", "paleta", "iluminador", "labial", "gloss", "rimel", "esmalte", "base liquida", "blush", "facial", "faciais", "serum", "make", "cabelo", "skincare", "acido hialuronico"]),
+    # "Gamer" sempre é Games (ex.: "Gabinete Gamer Aquário" não é de peixe, "Cadeira Gamer" não é móvel).
+    ("Games", ["gamer"]),
+    # Construção com nome enganoso (ex.: "Massa Corrida" não é esporte; "Conjunto de Interruptores" não é roupa).
+    ("Ferramentas", ["massa corrida", "interruptor", "tomada", "disjuntor", "eletroduto"]),
+    # Roupas antes de beleza: "Vestido ... Creme" é a cor creme, não um creme de pele.
+    ("Moda", ["vestido", "blusa", "camiseta", "calca", "saia", "jaqueta", "cardigan", "regata", "cropped",
+              "macacao", "bermuda", "pijama"]),
+    # "Azeite ... PET 500ml" é a garrafa PET, não produto de animal.
+    ("Alimentos", ["azeite"]),
+    # Peças e acessórios do liquidificador NutriBullet / Magic Bullet são da cozinha, não "temperos" nem "labial".
+    ("Eletrodomésticos", ["nutribullet", "magic bullet"]),
+    # Móveis e luminárias (ex.: "Torre Quente para Microondas" é móvel; "Arandela Xbox" é luminária).
+    ("Casa", ["torre quente", "arandela", "luminaria", "lampada", "plafon", "pendente", "guarda roupa",
+              "roupeiro", "armario", "balcao", "estante", "rack", "painel para tv", "cadeira", "cadeiras plasticas",
+              "cuba", "torneira", "puff"]),
+    # Brinquedos com nome de outras coisas (ex.: "Carro de Controle Remoto", "Boneco FIFA").
+    ("Brinquedos", ["controle remoto", "boneco", "boneca", "funko", "hot wheels", "lego", "playset",
+                    "brinquedo", "pelucia", "triciclo", "patinete infantil"]),
+    ("Pets", ["racao", "pet", "cachorro", "caes", "gato", "coleira", "arranhador", "caminha", "petisco",
+              "aquario", "areia sanitaria", "areia para gato", "comedouro", "tapete higienico"]),
+    ("Beleza e Saúde", ["comprimido", "capsula", "capsulas", "generico", "cmp", "drageas", "xarope", "pomada",
+                        "gotas", "spray nasal", "solucao oftalmica", "sol oft", "nutridrink", "sombra", "paleta",
+                        "iluminador", "labial", "lip oil", "lip balm", "gloss", "rimel", "esmalte", "base liquida",
+                        "blush", "batom", "delineador", "delineadora", "facial", "serum", "make", "maquiagem",
+                        "skincare", "acido hialuronico", "acne", "antiacne", "labios", "oceane", "espinha", "capilar", "shampoo", "condicionador",
+                        "perfume", "colonia", "body splash", "hidratante", "desodorante", "protetor solar",
+                        "creme facial", "creme hidratante", "creme dental", "creme para", "secador", "chapinha", "prancha alisadora", "escova de cabelo", "cabelo", "whey",
+                        "protein", "proteina", "creatina", "vitamina", "suplemento"]),
 ]
 
 CATEGORIAS = [
-    ("Pets", ["racao", "pet", "pets", "cachorro", "cachorros", "gato", "gatos", "coleira", "arranhador", "caminha", "petisco", "aquario"]),
-    ("Games", ["gamer", "ps5", "ps4", "playstation", "xbox", "nintendo", "switch", "console", "controle", "headset", "fifa", "ea sports", "jogo ps", "jogo xbox", "mousepad"]),
-    ("Informática", ["notebook", "ssd", "hd externo", "monitor", "computador", "pc", "impressora", "roteador", "webcam", "teclado", "mouse", "memoria ram", "placa de video", "processador", "hardware", "pendrive", "gabinete", "fonte atx", "technology"]),
-    ("Celulares", ["celular", "smartphone", "iphone", "galaxy", "smartwatch", "carregador", "capinha", "power bank", "powerbank"]),
-    ("TV e Som", ["smart tv", "televisao", "tv", "caixa de som", "soundbar", "fone", "fones", "headphone", "home theater"]),
-    ("Eletrodomésticos", ["ar condicionado", "air fryer", "fritadeira", "liquidificador", "cafeteira", "aspirador", "ventilador", "climatizador", "micro-ondas", "microondas", "geladeira", "refrigerador", "fogao", "cooktop", "lava", "batedeira", "processador de alimentos", "mixer", "panela eletrica", "eletrodomestico", "eletrodomesticos", "nutribullet", "sanduicheira", "torradeira", "ferro de passar"]),
-    ("Ferramentas", ["furadeira", "parafusadeira", "ferramenta", "ferramentas", "serra", "esmerilhadeira", "lixadeira", "andaime", "trena", "alicate", "chave de", "jogo de chaves", "compressor", "lavadora de alta pressao", "construcao"]),
-    ("Esportes", ["chuteira", "bola", "futebol", "society", "camisa de time", "bicicleta", "boxe", "raquete", "whey", "halter", "academia", "corrida", "esportivo", "esportiva", "esporte", "esportes", "basquete", "volei", "natacao", "caneleira", "luva de goleiro", "patins", "skate"]),
-    ("Beleza e Saúde", ["perfume", "perfumaria", "shampoo", "condicionador", "hidratante", "maquiagem", "secador", "chapinha", "prancha", "creme", "batom", "protetor solar", "desodorante", "remedio", "remedios", "cosmeticos", "comprimidos", "capsulas", "vitamina", "suplemento", "xarope", "pomada", "colonia"]),
-    ("Brinquedos", ["brinquedo", "brinquedos", "boneca", "boneco", "lego", "pelucia", "carrinho", "quebra-cabeca", "jogo de tabuleiro", "fun divirta-se"]),
-    ("Moda", ["camiseta", "camisa", "tenis", "calca", "bermuda", "vestido", "jaqueta", "moletom", "conjunto", "sapato", "sandalia", "bota", "short", "blusa", "saia", "roupa", "roupas", "fashion", "moda", "meia", "cueca", "pijama", "bolsa", "mochila", "bone", "chinelo", "regata", "jeans", "infantil", "cropped", "shorts", "t shirt", "polo", "legging"]),
-    ("Casa", ["panela", "panelas", "cama", "mesa", "banho", "toalha", "travesseiro", "colchao", "luminaria", "arandela", "lampada", "organizador", "organizadora", "pote", "potes", "lixeira", "decoracao", "sofa", "cadeira", "armario", "guarda roupa", "cozinha", "talher", "copo", "garrafa", "casa", "moveis", "lencol", "edredom", "tapete", "cortina"]),
-    ("Alimentos", ["arroz", "feijao", "graos", "cafe", "cha", "chocolate", "biscoito", "food", "alimento", "alimentos", "tempero", "azeite"]),
-    ("Livros", ["livro", "livros", "edicao", "historias", "entertainment", "revista", "quadrinho"]),
+    ("Games", ["gamer", "ps5", "ps4", "playstation", "xbox", "nintendo", "console", "joystick", "gamepad", "controle sem fio", "headset",
+               "fifa", "ea sports", "jogo ps", "jogo xbox", "mousepad", "mouse pad", "desk mat", "water cooler"]),
+    ("Informática", ["notebook", "ssd", "hd externo", "monitor", "computador", "pc", "impressora", "roteador",
+                     "webcam", "teclado", "mouse", "memoria ram", "placa de video", "placa mae", "processador",
+                     "hardware", "pendrive", "gabinete", "fonte atx", "cooler"]),
+    ("Celulares", ["celular", "smartphone", "iphone", "galaxy", "smartwatch", "carregador", "capinha",
+                   "power bank", "powerbank"]),
+    ("TV e Som", ["smart tv", "televisao", "tv", "caixa de som", "soundbar", "fone", "headphone",
+                  "home theater"]),
+    ("Esportes", ["chuteira", "bola", "futebol", "society", "futsal", "meiao", "camisa de time", "bicicleta",
+                  "bike", "ciclismo", "capacete", "boxe", "raquete", "halter", "anilha", "academia", "corrida",
+                  "esportivo", "esportiva", "esporte", "basquete", "volei", "natacao", "caneleira",
+                  "luva de goleiro", "luva campo", "tornozeleira", "joelheira", "patins", "skate", "kimono", "yoga", "squeeze", "tenis de corrida"]),
+    ("Eletrodomésticos", ["ar condicionado", "air fryer", "airfryer", "fritadeira", "liquidificador", "blender",
+                          "cafeteira", "aspirador", "ventilador", "climatizador", "micro ondas", "microondas",
+                          "geladeira", "refrigerador", "freezer", "frigobar", "bebedouro", "maquina de gelo",
+                          "fogao", "cooktop", "forno", "lavadora de roupa", "lavadora de roupas", "maquina de lavar",
+                          "lava loucas", "lava e seca", "secadora", "batedeira", "processador de alimentos",
+                          "centrifuga", "extrator de suco", "juicer", "mixer", "panela eletrica", "sanduicheira",
+                          "torradeira", "ferro de passar", "purificador", "umidificador", "aquecedor"]),
+    ("Ferramentas", ["furadeira", "parafusadeira", "ferramenta", "serra", "serrote", "esmerilhadeira",
+                     "lixadeira", "andaime", "escada", "trena", "alicate", "chave de", "jogo de chaves",
+                     "soquete", "martelo", "compressor", "regulador de pressao", "regulador pressao",
+                     "lavadora de alta pressao", "espigao", "engate", "mangueira", "massa corrida", "tinta",
+                     "rolo de pintura", "pincel", "argamassa", "rejunte", "cimento", "parafuso", "bucha",
+                     "broca", "disco de corte", "nivel", "solda", "macaco hidraulico", "bomba", "gerador",
+                     "construcao", "eletrica", "disjuntor", "fita isolante", "cadeado", "sirene"]),
+    ("Brinquedos", ["carrinho", "quebra cabeca", "jogo de tabuleiro", "fun divirta se", "massinha",
+                    "play doh", "mattel", "hasbro", "infantil musical", "brinquedos"]),
+    ("Moda", ["camiseta", "camisa", "tenis", "calca", "bermuda", "vestido", "jaqueta", "moletom", "cardigan",
+              "sueter", "conjunto", "sapato", "sandalia", "bota", "short", "shorts", "blusa", "saia", "roupa",
+              "fashion", "moda", "meia", "cueca", "calcinha", "sutia", "pijama", "bolsa", "mochila", "bone",
+              "chinelo", "regata", "jeans", "cropped", "t shirt", "polo", "legging", "macacao", "body",
+              "carteira", "cinto", "oculos", "relogio"]),
+    ("Casa", ["panela", "frigideira", "assadeira", "cama", "mesa", "banho", "toalha", "travesseiro", "colchao",
+              "organizador", "organizadora", "pote", "lixeira", "decoracao", "sofa", "cadeira", "poltrona",
+              "cozinha", "talher", "faqueiro", "copo", "xicara", "prato", "garrafa", "garrafa termica",
+              "casa", "moveis", "lencol", "edredom", "tapete", "cortina", "almofada", "espelho", "cesto",
+              "tampa de vidro", "anel de vedacao", "utensilio"]),
+    ("Alimentos", ["arroz", "feijao", "graos", "cafe", "cha", "chocolate", "biscoito", "food", "alimento",
+                   "tempero", "azeite", "legume", "legumes", "seleta", "molho"]),
+    ("Livros", ["livro", "edicao", "historias", "entertainment", "revista", "quadrinho"]),
 ]
+
+# Ordem dos botões de categoria no topo do site.
+ORDEM_CATEGORIAS = ["Pets", "Games", "Informática", "Celulares", "TV e Som", "Eletrodomésticos", "Ferramentas",
+                    "Esportes", "Beleza e Saúde", "Brinquedos", "Moda", "Casa", "Alimentos", "Livros"]
+
+# Quando o nome não diz nada, a categoria informada pela loja decide.
+CATEGORIA_DA_LOJA = [
+    ("Beleza e Saúde", ["remedio", "cosmetico", "perfumaria", "beleza", "saude", "farmacia"]),
+    ("Pets", ["pet"]),
+    ("Games", ["gamer", "games"]),
+    ("Informática", ["hardware", "informatica", "technology", "tecnologia"]),
+    ("Esportes", ["esporte", "esportes", "fitness"]),
+    ("Eletrodomésticos", ["eletrodomestico", "ar condicionado"]),
+    ("Ferramentas", ["construcao", "ferramenta"]),
+    ("Brinquedos", ["brinquedo"]),
+    ("Moda", ["roupa", "moda", "fashion", "calcado"]),
+    ("Casa", ["casa", "decoracao", "cozinha", "moveis", "sala", "organizacao", "lixeira"]),
+    ("Alimentos", ["food", "alimento"]),
+    ("Livros", ["livro", "entertainment"]),
+]
+
+
+def _texto_busca(texto):
+    return " " + re.sub(r"[^a-z0-9]+", " ", _sem_acento(texto or "")) + " "
+
+
+def _bate(texto, palavras):
+    for w in palavras:
+        base = re.sub(r"[^a-z0-9]+", " ", w).strip()
+        if re.search(r" " + re.escape(base) + r"(s|es)? ", texto):
+            return True
+    return False
+
+
+def _por_regras(texto, regras):
+    for nome, palavras in regras:
+        if _bate(texto, palavras):
+            return nome
+    return None
+
 
 CORES_LOJA = ["#F59E0B", "#F97316", "#FACC15", "#EF4444", "#3B82F6", "#0EA5E9", "#A78BFA", "#E11D48", "#14B8A6", "#F472B6", "#84CC16", "#FB7185", "#38BDF8", "#FCD34D"]
 
@@ -242,14 +385,12 @@ def categoria_de(p):
     fixa = LOJA_CATEGORIA.get((p.get("marca_nome") or "").strip().lower())
     if fixa:
         return fixa
-    texto = " " + re.sub(r"[^a-z0-9]+", " ", _sem_acento(p.get("nome", "") + " " + (p.get("categoria") or ""))) + " "
-    if re.search(r" \d+ ?mg ", texto) or re.search(r"\d mg ", texto):
+    nome = _texto_busca(p.get("nome", ""))
+    if re.search(r" \d+ ?mg ", nome) or re.search(r"\d mg ", nome):
         return "Beleza e Saúde"
-    for nome, palavras in ANTES + CATEGORIAS:
-        for w in palavras:
-            if " " + re.sub(r"[^a-z0-9]+", " ", w).strip() + " " in texto:
-                return nome
-    return "Outros"
+    return (_por_regras(nome, ANTES + CATEGORIAS)
+            or _por_regras(_texto_busca(p.get("categoria")), CATEGORIA_DA_LOJA)
+            or "Outros")
 
 
 def e_remedio(p):
@@ -340,11 +481,19 @@ def _pagina(cfg, titulo, descricao, corpo, rel, exemplo, extra_head="", raiz="",
 </body></html>"""
 
 
-def _foto(p, cls_carregar="lazy"):
+def _foto(p, cls_carregar="lazy", ao_falhar="this.style.display='none'"):
     if not p.get("imagem"):
         return ""
     return (f'<img src="{e(p["imagem"])}" alt="{e(p["nome"])}" loading="{cls_carregar}" '
-            f'referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">')
+            f'referrerpolicy="no-referrer" onerror="{ao_falhar}">')
+
+
+# Se a foto de um card não abrir no navegador do visitante, o card some da grade
+# (segunda proteção, além da verificação que o robô faz antes de montar o site).
+FALHA_CARD = ("this.style.display='none';var c=this.closest('.card');"
+              "if(c){c.classList.add('quebrado');c.style.display='none';"
+              "if(window.mpRefiltrar)window.mpRefiltrar()}")
+FALHA_SLIDE = "this.style.display='none';if(window.mpSlideQuebrado)window.mpSlideQuebrado(this)"
 
 
 def _card(p, ordem, historico, raiz=""):
@@ -357,7 +506,7 @@ def _card(p, ordem, historico, raiz=""):
     menor = '<span class="menor">Menor preço que vimos</span>' if e_menor else ""
     return f"""<article class="card" data-nome="{e(slug(p['nome']).replace('-', ' '))}" data-marca="{e(loja)}" data-cat="{e(categoria_de(p))}" data-preco="{p['preco']}" data-desc="{d}" data-ordem="{ordem}">
 <div class="cab"><b>{e(loja)}</b><span>{e(categoria_de(p))}</span></div>
-<a class="foto" href="{pagina}">{_foto(p)}{off}</a>
+<a class="foto" href="{pagina}">{_foto(p, ao_falhar=FALHA_CARD)}{off}</a>
 <h3><a href="{pagina}">{e(p['nome'])}</a></h3>
 <div><div class="antigo">{antigo}</div><div class="preco">{dinheiro(p['preco'])}</div>{menor}</div>
 <a class="btn" href="{e(p.get('link') or '#')}" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a>
@@ -380,26 +529,69 @@ def _grupo(cfg):
 <div class="botoes">{botoes}</div></section>"""
 
 
-def _oferta_do_dia(produtos, historico):
+MAX_SLIDES = 8  # quantas ofertas giram no banner do topo
+
+
+def _escolher_destaques(produtos):
+    """Escolhe as ofertas do banner: a melhor de cada categoria, para variar os assuntos."""
     candidatos = [p for p in produtos if p.get("imagem") and desconto_pct(p) >= 10 and p.get("link") and not e_remedio(p)]
     if not candidatos:
-        return ""
+        return []
     hoje = dt.date.today().toordinal()
-    # Entre os 10 maiores descontos, troca a cada dia (para não repetir sempre o mesmo).
-    top = sorted(candidatos, key=lambda p: -desconto_pct(p))[:10]
-    p = top[hoje % len(top)]
+    por_cat = {}
+    for p in sorted(candidatos, key=lambda p: -desconto_pct(p)):
+        por_cat.setdefault(categoria_de(p), []).append(p)
+    escolhidos = []
+    for cat, lista in por_cat.items():
+        top = lista[:5]
+        escolhidos.append(top[hoje % len(top)])  # troca um pouco a cada dia
+    escolhidos.sort(key=lambda p: -desconto_pct(p))
+    # Se tiver poucas categorias, completa com os maiores descontos de lojas diferentes.
+    usados = {p["id"] for p in escolhidos}
+    lojas = {nome_loja(p) for p in escolhidos}
+    for p in sorted(candidatos, key=lambda p: -desconto_pct(p)):
+        if len(escolhidos) >= MAX_SLIDES:
+            break
+        if p["id"] not in usados and nome_loja(p) not in lojas:
+            escolhidos.append(p)
+            usados.add(p["id"])
+            lojas.add(nome_loja(p))
+    escolhidos = escolhidos[:MAX_SLIDES]
+    # Começa por uma diferente a cada dia.
+    k = hoje % len(escolhidos)
+    return escolhidos[k:] + escolhidos[:k]
+
+
+def _slide(p, historico, primeiro):
     d = desconto_pct(p)
     _, _, e_menor = resumo_historico(historico, p)
     tags = f'<span class="tag menor">Menor preço que vimos</span>' if e_menor else ""
-    return f"""<section class="destaque" aria-label="Oferta do dia">
-<a class="foto" href="{caminho_produto(p)}">{_foto(p, "eager")}</a>
+    carregar = "eager" if primeiro else "lazy"
+    return f"""<div class="destaque{' ativo' if primeiro else ''}">
+<a class="foto" href="{caminho_produto(p)}">{_foto(p, carregar, FALHA_SLIDE)}</a>
 <div class="info">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="selo-dia">OFERTA DO DIA</span><span class="nota">{e(nome_loja(p))} · {e(categoria_de(p))}</span></div>
 <h1 class="titulo"><a href="{caminho_produto(p)}">{e(p['nome'])}</a></h1>
 <div class="precos"><span class="riscado" style="font-size:16px">{dinheiro(p['preco_lista'])}</span><span class="preco-grande">{dinheiro(p['preco'])}</span><span class="pct">-{d}%</span></div>
 {('<div style="display:flex;gap:10px;flex-wrap:wrap">' + tags + '</div>') if tags else ''}
 <div><a class="btn" style="font-size:16px;padding:14px 28px" href="{e(p['link'])}" target="_blank" rel="sponsored nofollow noopener">Ver oferta na loja</a></div>
-</div></section>"""
+</div></div>"""
+
+
+def _oferta_do_dia(produtos, historico):
+    """Banner do topo: várias ofertas de categorias diferentes, trocando a cada 5 segundos."""
+    destaques = _escolher_destaques(produtos)
+    if not destaques:
+        return ""
+    slides = "\n".join(_slide(p, historico, i == 0) for i, p in enumerate(destaques))
+    return f"""<section aria-label="Ofertas do dia" aria-roledescription="carrossel">
+<div class="carrossel" id="carrossel">
+{slides}
+<button type="button" class="seta ant" aria-label="Oferta anterior">&#8249;</button>
+<button type="button" class="seta prox" aria-label="Próxima oferta">&#8250;</button>
+</div>
+<div class="pontos" id="pontos"></div>
+</section>"""
 
 
 def _pagina_inicial(cfg, produtos, historico, exemplo):
@@ -422,7 +614,7 @@ def _pagina_inicial(cfg, produtos, historico, exemplo):
         chips_lojas += f'<span class="lojas-mais">{"".join(chip_loja(n) for n in lojas[LOJAS_VISIVEIS:])}</span>'
         chips_lojas += f'<button type="button" class="ver-lojas" id="ver-lojas" data-txt="{e(txt)}">{e(txt)}</button>'
 
-    ordem_cats = [c for c, _ in CATEGORIAS if c in contagem_cat] + (["Outros"] if "Outros" in contagem_cat else [])
+    ordem_cats = [c for c in ORDEM_CATEGORIAS if c in contagem_cat] + (["Outros"] if "Outros" in contagem_cat else [])
     chips_cats = '<button type="button" class="cat-chip on" data-cat="" aria-pressed="true">Todas</button>'
     chips_cats += "".join(f'<button type="button" class="cat-chip" data-cat="{e(c)}" aria-pressed="false">{e(c)}</button>' for c in ordem_cats)
 
@@ -520,8 +712,56 @@ def _pagina_sobre(cfg, exemplo):
                    corpo, "sobre.html", exemplo, ativo="sobre")
 
 
+NAVEGADOR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def _testar_foto(url):
+    """Abre o comecinho da foto. Responde 'ok', 'ruim' (com certeza quebrada) ou 'duvida' (não deu para saber)."""
+    if not url or not url.startswith("http"):
+        return "ruim"
+    req = urllib.request.Request(url, headers={"User-Agent": NAVEGADOR, "Range": "bytes=0-2047",
+                                               "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            tipo = (r.headers.get("Content-Type") or "").lower()
+            dados = r.read(2048)
+            if tipo.startswith("image/"):
+                return "ok" if len(dados) > 100 else "ruim"
+            # Alguns servidores não dizem o tipo: confere pelo começo do arquivo.
+            if dados[:3] == b"\xff\xd8\xff" or dados[:8] == b"\x89PNG\r\n\x1a\n" or dados[:4] in (b"RIFF", b"GIF8"):
+                return "ok"
+            return "ruim"  # veio uma página (HTML) em vez de foto
+    except urllib.error.HTTPError as erro:
+        return "duvida" if erro.code in (403, 429) else "ruim"
+    except Exception:
+        return "duvida"
+
+
+def filtrar_sem_foto(produtos):
+    """Tira do site os produtos cuja foto não abre (sem foto, link quebrado ou página no lugar da foto)."""
+    urls = sorted({p.get("imagem") for p in produtos if p.get("imagem")})
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        resultado = dict(zip(urls, ex.map(_testar_foto, urls)))
+    ruins = [p for p in produtos if not p.get("imagem") or resultado.get(p["imagem"]) == "ruim"]
+    if produtos and len(ruins) > len(produtos) * 0.5:
+        # Mais da metade "quebrada" é sinal de problema na internet do robô, não nas fotos.
+        print(f"Fotos: {len(ruins)} de {len(produtos)} falharam. Parece problema de rede; não tirei nenhum produto.")
+        return produtos
+    por_loja = {}
+    for p in ruins:
+        por_loja[nome_loja(p)] = por_loja.get(nome_loja(p), 0) + 1
+    duvidas = sum(1 for v in resultado.values() if v == "duvida")
+    print(f"Fotos: tirei {len(ruins)} produtos sem foto que abra. Por loja: {por_loja or 'nenhum'}."
+          + (f" ({duvidas} fotos não responderam a tempo e ficaram no site.)" if duvidas else ""))
+    ids_ruins = {p["id"] for p in ruins}
+    return [p for p in produtos if p["id"] not in ids_ruins]
+
+
 def gerar_site(cfg, produtos, historico, pasta="docs", exemplo=False):
     os.makedirs(pasta, exist_ok=True)
+    if not exemplo and cfg.get("selecao", {}).get("verificar_fotos", True):
+        produtos = filtrar_sem_foto(produtos)
     # Ordem padrão: mantém a do robô, mas remédios vão para o fim da vitrine.
     produtos = sorted(produtos, key=e_remedio)
     # Limpa só as páginas de produto antigas (para não acumular lixo).
