@@ -67,6 +67,12 @@ main.wrap{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:colum
 .grupo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--verdefundo);border:1px solid var(--verdeborda);border-radius:16px;padding:18px 24px}
 .grupo .txt{display:flex;align-items:center;gap:14px}
 .grupo .icone{width:44px;height:44px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
+.ml{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--borda);border-left:4px solid #FFE600;border-radius:16px;padding:18px 24px}
+.ml .txt{display:flex;align-items:center;gap:14px}
+.ml .icone{width:44px;height:44px;border-radius:50%;background:#FFE600;display:flex;align-items:center;justify-content:center;flex:none}
+.ml b{display:block;font-size:18px}.ml small{display:block;font-size:14px;color:#A7B3AC;margin-top:2px}
+.btn-ml{display:inline-block;background:#FFE600;color:#2D3277;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px}
+.btn-ml:hover{background:#F5DB00;color:#2D3277}
 .grupo b{display:block;font-size:18px}.grupo small{display:block;font-size:14px;color:#A7B3AC;margin-top:2px}
 .grupo .botoes{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;text-align:center;background:var(--verde);color:#0B0D0C;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px}
@@ -578,6 +584,17 @@ def _slide(p, historico, primeiro):
 </div></div>"""
 
 
+def _mercado_livre(cfg):
+    """Faixa com o link da lista de ofertas do Mercado Livre (o link fica no config.json)."""
+    link = (cfg.get("mercadolivre_lista") or "").strip()
+    if not link:
+        return ""
+    return f"""<section class="ml" aria-label="Ofertas no Mercado Livre">
+<div class="txt"><span class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D3277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+<div><b class="titulo">Mais ofertas no Mercado Livre</b><small>Uma lista de produtos escolhidos por nós, com a entrega e a garantia do Mercado Livre.</small></div></div>
+<a class="btn-ml" href="{e(link)}" target="_blank" rel="sponsored nofollow noopener">Ver ofertas no Mercado Livre</a></section>"""
+
+
 def _oferta_do_dia(produtos, historico):
     """Banner do topo: várias ofertas de categorias diferentes, trocando a cada 5 segundos."""
     destaques = _escolher_destaques(produtos)
@@ -628,6 +645,7 @@ def _pagina_inicial(cfg, produtos, historico, exemplo):
 <section aria-label="Categorias"><div class="chips">{chips_cats}</div></section>
 {_grupo(cfg)}
 {_oferta_do_dia(produtos, historico)}
+{_mercado_livre(cfg)}
 <section aria-label="Ofertas">
 <div class="barra"><h2 class="titulo">Promoções de hoje</h2>
 <div class="dir"><span id="cont">{len(produtos)} ofertas</span>
