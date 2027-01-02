@@ -19,11 +19,6 @@
   "link": "https://lmdee.link/aleYTC7sTfBw?mdasc=site",
   "motivo": null
  },
- "1021899|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/QqjhtbqOGKBd?mdasc=site",
-  "motivo": null
- },
  "1022319|site": {
   "data": "2026-12-27",
   "link": "https://lmdee.link/uGJpasOz6Y99?mdasc=site",
@@ -32,6 +27,11 @@
  "1022588|site": {
   "data": "2026-12-16",
   "link": "https://lmdee.link/8DhTy7KVPkCr?mdasc=site",
+  "motivo": null
+ },
+ "1022933|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/pnI4donmZRs8?mdasc=site",
   "motivo": null
  },
  "1024302|site": {
@@ -224,9 +224,19 @@
   "link": "https://lmdee.link/CHbAsonvWVuO?mdasc=site",
   "motivo": null
  },
+ "1027369|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/0XmFsOyV4YdJ?mdasc=site",
+  "motivo": null
+ },
  "1027381|site": {
   "data": "2026-12-30",
   "link": "https://lmdee.link/slLJhfpx0Kt0?mdasc=site",
+  "motivo": null
+ },
+ "1027384|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/Yh7BTChE5xf7?mdasc=site",
   "motivo": null
  },
  "1027425|site": {
@@ -322,11 +332,6 @@
  "1028423|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/eo92cBryzy7K?mdasc=site",
-  "motivo": null
- },
- "1028424|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/jAYdJDLQD3jy?mdasc=site",
   "motivo": null
  },
  "1028480|site": {
@@ -589,11 +594,6 @@
   "link": "https://lmdee.link/dVvifge1Ywko?mdasc=site",
   "motivo": null
  },
- "115388|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/TbRKUjOWoZUD?mdasc=site",
-  "motivo": null
- },
  "115545|site": {
   "data": "2026-12-18",
   "link": "https://lmdee.link/XeAiLUgCm06r?mdasc=site",
@@ -729,19 +729,9 @@
   "link": "https://lmdee.link/3E03r1TR1XO1?mdasc=site",
   "motivo": null
  },
- "119901|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/fUd8uIIdumDq?mdasc=site",
-  "motivo": null
- },
  "11|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/HQChEdPu4dCM?mdasc=site",
-  "motivo": null
- },
- "120474|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/eBrx0q95GFvG?mdasc=site",
   "motivo": null
  },
  "121177|site": {
@@ -787,6 +777,16 @@
  "1354|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/WR5mYf7bUT4D?mdasc=site",
+  "motivo": null
+ },
+ "1365-2555|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/p5G5XfqoiVSy?mdasc=site",
+  "motivo": null
+ },
+ "1367-2561|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/EcgQfidq9BOu?mdasc=site",
   "motivo": null
  },
  "1367-2563|site": {
@@ -839,11 +839,6 @@
   "link": "https://lmdee.link/KfUXjpuFizDo?mdasc=site",
   "motivo": null
  },
- "14240|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/O8Yj01wDpUSX?mdasc=site",
-  "motivo": null
- },
  "146897|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/QyqeHHNfRZql?mdasc=site",
@@ -892,11 +887,6 @@
  "1493|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/b12UcxQc8gD3?mdasc=site",
-  "motivo": null
- },
- "14959|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/HARbu3zHrv6S?mdasc=site",
   "motivo": null
  },
  "149683|site": {
@@ -959,11 +949,6 @@
   "link": "https://lmdee.link/MV6AdW7RU1LW?mdasc=site",
   "motivo": null
  },
- "1571-2923|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/vWRDrOH2ydCU?mdasc=site",
-  "motivo": null
- },
  "1571-2925|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/qpqzWtqWJaFf?mdasc=site",
@@ -977,6 +962,11 @@
  "157546|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/ixhVUb1bpTUn?mdasc=site",
+  "motivo": null
+ },
+ "1577-2999|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/4F4g7FM0pJNF?mdasc=site",
   "motivo": null
  },
  "1577-3005|site": {
@@ -1009,6 +999,11 @@
   "link": "https://lmdee.link/IRxhEGN7Frxb?mdasc=site",
   "motivo": null
  },
+ "1577-3047|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/4zH0XNAbbszj?mdasc=site",
+  "motivo": null
+ },
  "1577-3049|site": {
   "data": "2026-12-20",
   "link": "https://lmdee.link/M5RhDqWvyk3k?mdasc=site",
@@ -1022,6 +1017,11 @@
  "1577-3069|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/MCPgNKJsKpi3?mdasc=site",
+  "motivo": null
+ },
+ "1577-3075|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/TpANQ70Q0aYb?mdasc=site",
   "motivo": null
  },
  "1577-3077|site": {
@@ -1104,11 +1104,6 @@
   "link": "https://lmdee.link/UTnAyDWPinSm?mdasc=site",
   "motivo": null
  },
- "18772|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/9IMKU8jlOffR?mdasc=site",
-  "motivo": null
- },
  "187|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/KV16KaUjeVCM?mdasc=site",
@@ -1117,11 +1112,6 @@
  "1883223|site": {
   "data": "2026-12-30",
   "link": "https://lmdee.link/g93Pgeku4DWN?mdasc=site",
-  "motivo": null
- },
- "18899|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/KPXyNHE4CKfQ?mdasc=site",
   "motivo": null
  },
  "188|site": {
@@ -1142,6 +1132,11 @@
  "1959-3883|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/RgiRlojreSaR?mdasc=site",
+  "motivo": null
+ },
+ "1959-3885|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/Lpj5f2FbUY5x?mdasc=site",
   "motivo": null
  },
  "1959-5897|site": {
@@ -1169,6 +1164,11 @@
   "link": "https://lmdee.link/fMr2kdnwQSLN?mdasc=site",
   "motivo": null
  },
+ "2039-3921|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/04VaRdVShm7K?mdasc=site",
+  "motivo": null
+ },
  "2055|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/StJ63D5SWvV9?mdasc=site",
@@ -1177,6 +1177,11 @@
  "2061|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/yEGtqfcr9nMO?mdasc=site",
+  "motivo": null
+ },
+ "2079|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/rLvuBVWPZSNz?mdasc=site",
   "motivo": null
  },
  "2105911|site": {
@@ -1269,6 +1274,11 @@
   "link": "https://lmdee.link/a00g0MnQvaMX?mdasc=site",
   "motivo": null
  },
+ "2137857624|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/4dYRmvoKoALY?mdasc=site",
+  "motivo": null
+ },
  "2137857625|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/ebtJ2UhoKOAZ?mdasc=site",
@@ -1349,11 +1359,6 @@
   "link": "https://lmdee.link/qAGUQnU3JlPf?mdasc=site",
   "motivo": null
  },
- "2179|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/ritDlWleua7D?mdasc=site",
-  "motivo": null
- },
  "2183|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/FOHJpRnPVIwv?mdasc=site",
@@ -1362,11 +1367,6 @@
  "22745|site": {
   "data": "2026-12-18",
   "link": "https://lmdee.link/mCMerjOAADMv?mdasc=site",
-  "motivo": null
- },
- "2278023|site": {
-  "data": "2026-12-15",
-  "link": "https://lmdee.link/iHGJbkjvMJRy?mdasc=site",
   "motivo": null
  },
  "228|site": {
@@ -1409,9 +1409,9 @@
   "link": "https://lmdee.link/Ocp374rlnmrS?mdasc=site",
   "motivo": null
  },
- "23983|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/MjypgEPuHAqd?mdasc=site",
+ "2401561|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/03mQ3962Abj9?mdasc=site",
   "motivo": null
  },
  "2401595|site": {
@@ -1422,11 +1422,6 @@
  "2401618|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/OFuf0N8NkJZL?mdasc=site",
-  "motivo": null
- },
- "2401790|site": {
-  "data": "2026-12-15",
-  "link": "https://lmdee.link/9v46VqWVnDF1?mdasc=site",
   "motivo": null
  },
  "2401985|site": {
@@ -1487,11 +1482,6 @@
  "2435510|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/u18rlCOS6ClY?mdasc=site",
-  "motivo": null
- },
- "2435536|site": {
-  "data": "2026-12-15",
-  "link": "https://lmdee.link/u5iuA1BUx0QZ?mdasc=site",
   "motivo": null
  },
  "2437847|site": {
@@ -1559,11 +1549,6 @@
   "link": "https://lmdee.link/6rrMVTaNQZXw?mdasc=site",
   "motivo": null
  },
- "2446520|site": {
-  "data": "2026-12-14",
-  "link": "https://lmdee.link/Vrqg1B2fYs0A?mdasc=site",
-  "motivo": null
- },
  "2446812|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/h5A6LJ8fXBs7?mdasc=site",
@@ -1587,6 +1572,11 @@
  "2451273|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/dnuvpVYO56xZ?mdasc=site",
+  "motivo": null
+ },
+ "2456680|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/fUJQoyCyLDUX?mdasc=site",
   "motivo": null
  },
  "250|site": {
@@ -1632,11 +1622,6 @@
  "270|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/iZvHSmP8v3k8?mdasc=site",
-  "motivo": null
- },
- "271538|site": {
-  "data": "2026-12-15",
-  "link": "https://lmdee.link/zqIcNqUNj6Ay?mdasc=site",
   "motivo": null
  },
  "271|site": {
@@ -1714,11 +1699,6 @@
   "link": "https://lmdee.link/sXh3viSOHEHf?mdasc=site",
   "motivo": null
  },
- "29423|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/EzRBrJgn79Uw?mdasc=site",
-  "motivo": null
- },
  "295667689|site": {
   "data": "2026-12-14",
   "link": "https://lmdee.link/mR07nVmXh3we?mdasc=site",
@@ -1772,11 +1752,6 @@
  "3021-4545|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/faBi2irlgUfY?mdasc=site",
-  "motivo": null
- },
- "3021-4549|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/qlDl5xXXBSmA?mdasc=site",
   "motivo": null
  },
  "3037|site": {
@@ -1969,19 +1944,9 @@
   "link": "https://lmdee.link/4E0bqcXdmdf9?mdasc=site",
   "motivo": null
  },
- "3171|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/5ohqiyPlwzyA?mdasc=site",
-  "motivo": null
- },
  "319266|site": {
   "data": "2026-12-14",
   "link": "https://lmdee.link/RgFdKYM49fwf?mdasc=site",
-  "motivo": null
- },
- "3201-4917|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/aSX0fu1eNCiz?mdasc=site",
   "motivo": null
  },
  "3214|site": {
@@ -1992,11 +1957,6 @@
  "3215|site": {
   "data": "2026-12-30",
   "link": "https://lmdee.link/k5adBj09yAAU?mdasc=site",
-  "motivo": null
- },
- "3237|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/m2AYI3Is1ny8?mdasc=site",
   "motivo": null
  },
  "3242|site": {
@@ -2064,14 +2024,19 @@
   "link": "https://lmdee.link/A8veAyF55Kb1?mdasc=site",
   "motivo": null
  },
- "3493|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/W0YvmYZovuwP?mdasc=site",
+ "3491|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/3oVDyIa1LK7Y?mdasc=site",
   "motivo": null
  },
  "350831|site": {
   "data": "2026-12-18",
   "link": "https://lmdee.link/Gd40Njj1DRW9?mdasc=site",
+  "motivo": null
+ },
+ "353|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/U7ao6iglmnyc?mdasc=site",
   "motivo": null
  },
  "3565|site": {
@@ -2089,24 +2054,9 @@
   "link": "https://lmdee.link/pjNqLNNtJNgB?mdasc=site",
   "motivo": null
  },
- "3643|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/3b6rjhORlPqm?mdasc=site",
-  "motivo": null
- },
  "3645-6109|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/MIfjiVmryceZ?mdasc=site",
-  "motivo": null
- },
- "3645-6113|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/qqE3GhQUpLzN?mdasc=site",
-  "motivo": null
- },
- "3653-6163|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/vIU88zw6e1Ab?mdasc=site",
   "motivo": null
  },
  "3653-6167|site": {
@@ -2129,19 +2079,9 @@
   "link": "https://lmdee.link/GomRqyHbSjd1?mdasc=site",
   "motivo": null
  },
- "3657-6189|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/rjMDA0h65R6K?mdasc=site",
-  "motivo": null
- },
  "3657-6191|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/CJ85v45b5lMq?mdasc=site",
-  "motivo": null
- },
- "3657-6193|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/zZVlZjMiIo7K?mdasc=site",
   "motivo": null
  },
  "3669-6207|site": {
@@ -2149,9 +2089,9 @@
   "link": "https://lmdee.link/g2VpccCApFqZ?mdasc=site",
   "motivo": null
  },
- "3669-6227|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/nO2IfDWl3cn2?mdasc=site",
+ "3681-6275|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/spG3Kqa05o20?mdasc=site",
   "motivo": null
  },
  "3689-6301|site": {
@@ -2184,11 +2124,6 @@
   "link": "https://lmdee.link/dOciWYkUErMQ?mdasc=site",
   "motivo": null
  },
- "3739|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/dxzLKX4Vh7oW?mdasc=site",
-  "motivo": null
- },
  "3765-6461|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/xQCkUXN9DudK?mdasc=site",
@@ -2209,9 +2144,9 @@
   "link": "https://lmdee.link/UxJhfIMbxpbU?mdasc=site",
   "motivo": null
  },
- "3837|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/Z5MTzcIQd09E?mdasc=site",
+ "3849-6823|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/Z80BQfsVLHBT?mdasc=site",
   "motivo": null
  },
  "385-521|site": {
@@ -2232,11 +2167,6 @@
  "389|site": {
   "data": "2026-12-25",
   "link": "https://lmdee.link/ef421Ve36lGf?mdasc=site",
-  "motivo": null
- },
- "3905-6947|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/ERb8ajhPN1ox?mdasc=site",
   "motivo": null
  },
  "390|site": {
@@ -2289,11 +2219,6 @@
   "link": "https://lmdee.link/sL85fSSKG1gS?mdasc=site",
   "motivo": null
  },
- "40685|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/byoYY7tNNkav?mdasc=site",
-  "motivo": null
- },
  "41253|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/16cK7bP71uwl?mdasc=site",
@@ -2314,21 +2239,6 @@
   "link": "https://lmdee.link/vlKW0gateELl?mdasc=site",
   "motivo": null
  },
- "42124|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/7n5WMGLIj60S?mdasc=site",
-  "motivo": null
- },
- "42206|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/9i520u33z90l?mdasc=site",
-  "motivo": null
- },
- "42229|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/RevRpR0U4a4H?mdasc=site",
-  "motivo": null
- },
  "43218|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/d09iOytFCj4m?mdasc=site",
@@ -2337,16 +2247,6 @@
  "43520|site": {
   "data": "2026-12-23",
   "link": "https://lmdee.link/iYwyWjFGyPMl?mdasc=site",
-  "motivo": null
- },
- "43550|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/mvZW2lU0QE9y?mdasc=site",
-  "motivo": null
- },
- "43886|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/hM9DkyQpRn4S?mdasc=site",
   "motivo": null
  },
  "43901|site": {
@@ -2369,19 +2269,9 @@
   "link": "https://lmdee.link/oPIadob6zPs8?mdasc=site",
   "motivo": null
  },
- "43942|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/dlIUHUtWc3Og?mdasc=site",
-  "motivo": null
- },
  "43950|site": {
   "data": "2026-12-20",
   "link": "https://lmdee.link/zllSTLeX3AYM?mdasc=site",
-  "motivo": null
- },
- "44011|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/3uO53bQ3Rbx3?mdasc=site",
   "motivo": null
  },
  "44051|site": {
@@ -2392,11 +2282,6 @@
  "44074|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/WaWtHqdQj4xR?mdasc=site",
-  "motivo": null
- },
- "44108|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/rxfLTab3uzZR?mdasc=site",
   "motivo": null
  },
  "44112|site": {
@@ -2413,11 +2298,6 @@
   "data": "2026-12-15",
   "link": "https://lmdee.link/lB354pLp4mKM?mdasc=site",
   "motivo": null
- },
- "45456065|site": {
-  "data": "2026-12-18",
-  "link": null,
-  "motivo": "Organization approval is required to generate links."
  },
  "455|site": {
   "data": "2026-12-15",
@@ -2458,16 +2338,6 @@
   "data": "2026-12-15",
   "link": "https://lmdee.link/ivL0R9oIVKII?mdasc=site",
   "motivo": null
- },
- "46637518|site": {
-  "data": "2026-12-18",
-  "link": null,
-  "motivo": "Organization approval is required to generate links."
- },
- "46637522|site": {
-  "data": "2026-12-18",
-  "link": null,
-  "motivo": "Organization approval is required to generate links."
  },
  "469709|site": {
   "data": "2026-12-15",
@@ -2512,11 +2382,6 @@
  "47937|site": {
   "data": "2026-12-21",
   "link": "https://lmdee.link/QU22qsO0RFta?mdasc=site",
-  "motivo": null
- },
- "48044|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/wSoc28aI2ukG?mdasc=site",
   "motivo": null
  },
  "4814330|site": {
@@ -2604,6 +2469,11 @@
   "link": "https://lmdee.link/JekGWt2qnSCi?mdasc=site",
   "motivo": null
  },
+ "511521|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/HPZzcH6qzL0x?mdasc=site",
+  "motivo": null
+ },
  "512964|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/OAf6SulRPoWC?mdasc=site",
@@ -2617,11 +2487,6 @@
  "513872|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/Cca17KxoETrZ?mdasc=site",
-  "motivo": null
- },
- "513939|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/zPybBacn8338?mdasc=site",
   "motivo": null
  },
  "514640|site": {
@@ -2794,19 +2659,9 @@
   "link": "https://lmdee.link/e3kxtS1HTvGh?mdasc=site",
   "motivo": null
  },
- "54021|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/n0A8ywrRfmyE?mdasc=site",
-  "motivo": null
- },
  "54028|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/gmMe2YEEJpt2?mdasc=site",
-  "motivo": null
- },
- "54105|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/pBGPKWdp4pMO?mdasc=site",
   "motivo": null
  },
  "54106|site": {
@@ -2832,11 +2687,6 @@
  "54195|site": {
   "data": "2026-12-21",
   "link": "https://lmdee.link/cgI85OzYO7TW?mdasc=site",
-  "motivo": null
- },
- "54196|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/CVludpXTuMxk?mdasc=site",
   "motivo": null
  },
  "54198|site": {
@@ -2884,29 +2734,14 @@
   "link": "https://lmdee.link/oMZ4QdoJOLvz?mdasc=site",
   "motivo": null
  },
- "546094|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/yLWsGATdB4FG?mdasc=site",
-  "motivo": null
- },
  "546135|site": {
   "data": "2026-12-16",
   "link": "https://lmdee.link/Yw9rKZkaE8AH?mdasc=site",
   "motivo": null
  },
- "54626|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/CGVaEmsg1jiQ?mdasc=site",
-  "motivo": null
- },
  "54774|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/WZ3EQLM6z4gQ?mdasc=site",
-  "motivo": null
- },
- "54828|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/tIsw1PASWzRu?mdasc=site",
   "motivo": null
  },
  "54886|site": {
@@ -2934,11 +2769,6 @@
   "link": "https://lmdee.link/0r7juOSEHx37?mdasc=site",
   "motivo": null
  },
- "54978|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/UwkT9kpyy5XX?mdasc=site",
-  "motivo": null
- },
  "55033|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/Un5dzJrnd50e?mdasc=site",
@@ -2954,11 +2784,6 @@
   "link": "https://lmdee.link/oEG2TLIMJxCz?mdasc=site",
   "motivo": null
  },
- "55097|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/WKYoY10NlU8P?mdasc=site",
-  "motivo": null
- },
  "55156|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/nz4d9pWViu2S?mdasc=site",
@@ -2969,19 +2794,9 @@
   "link": "https://lmdee.link/DAK1RLvsGFsc?mdasc=site",
   "motivo": null
  },
- "55176|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/YPZwWuU25LIe?mdasc=site",
-  "motivo": null
- },
  "55325|site": {
   "data": "2026-12-18",
   "link": "https://lmdee.link/ONYWrje2TkAO?mdasc=site",
-  "motivo": null
- },
- "55347|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/SjHPs6OYy3nz?mdasc=site",
   "motivo": null
  },
  "55452|site": {
@@ -3099,19 +2914,9 @@
   "link": "https://lmdee.link/0b6YCkAWc5CV?mdasc=site",
   "motivo": null
  },
- "56950|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/rXfUZQNDcVod?mdasc=site",
-  "motivo": null
- },
  "56976|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/Ga72fW9lMcGD?mdasc=site",
-  "motivo": null
- },
- "57087|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/2spm4SkLZGAO?mdasc=site",
   "motivo": null
  },
  "57340|site": {
@@ -3124,24 +2929,9 @@
   "link": "https://lmdee.link/CHsEkCeYvMt8?mdasc=site",
   "motivo": null
  },
- "57613|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/RIvmSgBq2oqT?mdasc=site",
-  "motivo": null
- },
  "58033|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/qNdOYN9B7nh2?mdasc=site",
-  "motivo": null
- },
- "58054|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/LOibwGYNsJiJ?mdasc=site",
-  "motivo": null
- },
- "58055|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/BLwG4bg7VFse?mdasc=site",
   "motivo": null
  },
  "58991|site": {
@@ -3154,11 +2944,6 @@
   "link": "https://lmdee.link/J5s7xpo3JbhF?mdasc=site",
   "motivo": null
  },
- "591|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/9L8wvL4gqnzK?mdasc=site",
-  "motivo": null
- },
  "59206|site": {
   "data": "2026-12-23",
   "link": "https://lmdee.link/KStEwxYPEn6Z?mdasc=site",
@@ -3167,16 +2952,6 @@
  "593|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/pcbp3SpGawJd?mdasc=site",
-  "motivo": null
- },
- "595|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/Ojlt7l1JXnJh?mdasc=site",
-  "motivo": null
- },
- "59963|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/gq0NwOTu2fCX?mdasc=site",
   "motivo": null
  },
  "5|site": {
@@ -3194,16 +2969,6 @@
   "link": "https://lmdee.link/nfulcoBgtFB7?mdasc=site",
   "motivo": null
  },
- "605|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/qc032DLNksVr?mdasc=site",
-  "motivo": null
- },
- "61-137|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/vMvvdthadg7V?mdasc=site",
-  "motivo": null
- },
  "61-145|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/if6O8xtzo1TM?mdasc=site",
@@ -3212,11 +2977,6 @@
  "61-183|site": {
   "data": "2026-12-26",
   "link": "https://lmdee.link/vd7eqPa6rpY7?mdasc=site",
-  "motivo": null
- },
- "61100|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/VCxyPP1FTt1I?mdasc=site",
   "motivo": null
  },
  "61176|site": {
@@ -3264,24 +3024,9 @@
   "link": "https://lmdee.link/6svmOkHspJtn?mdasc=site",
   "motivo": null
  },
- "61369|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/g6931zJMZWoQ?mdasc=site",
-  "motivo": null
- },
  "61372|site": {
   "data": "2026-12-21",
   "link": "https://lmdee.link/9qMG6KsGDnP0?mdasc=site",
-  "motivo": null
- },
- "61378|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/u3PU4vSwcqgR?mdasc=site",
-  "motivo": null
- },
- "61385|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/rcywkct2qXa8?mdasc=site",
   "motivo": null
  },
  "61386|site": {
@@ -3302,11 +3047,6 @@
  "61508|site": {
   "data": "2026-12-20",
   "link": "https://lmdee.link/6M0IyFWuKpju?mdasc=site",
-  "motivo": null
- },
- "61520|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/ZA2zp9Bdt3mw?mdasc=site",
   "motivo": null
  },
  "61526|site": {
@@ -3339,11 +3079,6 @@
   "link": "https://lmdee.link/mBgex64pMTWK?mdasc=site",
   "motivo": null
  },
- "61551|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/dqM21h9ErJIj?mdasc=site",
-  "motivo": null
- },
  "61554|site": {
   "data": "2026-12-23",
   "link": "https://lmdee.link/vY4usmVag5OM?mdasc=site",
@@ -3354,24 +3089,9 @@
   "link": "https://lmdee.link/iCV9XCNqCyui?mdasc=site",
   "motivo": null
  },
- "61557|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/LGytSCRfMrlg?mdasc=site",
-  "motivo": null
- },
  "61563|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/wiXtOr3GmLMP?mdasc=site",
-  "motivo": null
- },
- "61565|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/fLSxwxszMfKH?mdasc=site",
-  "motivo": null
- },
- "61611|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/QgL8nB8YdIeV?mdasc=site",
   "motivo": null
  },
  "61629|site": {
@@ -3387,11 +3107,6 @@
  "61632|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/w0Bu0aPj2H4X?mdasc=site",
-  "motivo": null
- },
- "61634|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/7acES27eurHX?mdasc=site",
   "motivo": null
  },
  "61686|site": {
@@ -3429,29 +3144,14 @@
   "link": "https://lmdee.link/C3V7JVK01c1t?mdasc=site",
   "motivo": null
  },
- "61869|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/lpmncoVNI6Gz?mdasc=site",
-  "motivo": null
- },
  "61871|site": {
   "data": "2026-12-21",
   "link": "https://lmdee.link/rwSHzvsIkf1w?mdasc=site",
   "motivo": null
  },
- "61895|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/eJWmRAZXuSNx?mdasc=site",
-  "motivo": null
- },
  "61896|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/8PJQNQIje5Qw?mdasc=site",
-  "motivo": null
- },
- "61897|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/CjIHpHrMYnfY?mdasc=site",
   "motivo": null
  },
  "61899|site": {
@@ -3474,11 +3174,6 @@
   "link": "https://lmdee.link/a9kl6gtJPxXY?mdasc=site",
   "motivo": null
  },
- "61963|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/OX3zpDnL9SIf?mdasc=site",
-  "motivo": null
- },
  "61973|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/kXx0zIVrbObu?mdasc=site",
@@ -3499,11 +3194,6 @@
   "link": "https://lmdee.link/W1Q5fz5CmxQx?mdasc=site",
   "motivo": null
  },
- "61998|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/t5fWjA304wWY?mdasc=site",
-  "motivo": null
- },
  "62002|site": {
   "data": "2026-12-19",
   "link": "https://lmdee.link/s2w6lu1QntGW?mdasc=site",
@@ -3512,11 +3202,6 @@
  "62005|site": {
   "data": "2026-12-22",
   "link": "https://lmdee.link/pw3PTtZq3bIe?mdasc=site",
-  "motivo": null
- },
- "62018|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/0wVrVK5hUcQY?mdasc=site",
   "motivo": null
  },
  "62021|site": {
@@ -3559,11 +3244,6 @@
   "link": "https://lmdee.link/YQr8idxpd5r3?mdasc=site",
   "motivo": null
  },
- "62090|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/6xLbgIkURutO?mdasc=site",
-  "motivo": null
- },
  "62121|site": {
   "data": "2026-12-21",
   "link": "https://lmdee.link/XDsSeTfC96TK?mdasc=site",
@@ -3579,11 +3259,6 @@
   "link": "https://lmdee.link/yHHssP1U4FuW?mdasc=site",
   "motivo": null
  },
- "62268|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/psj8NeKsqq8w?mdasc=site",
-  "motivo": null
- },
  "62272|site": {
   "data": "2026-12-23",
   "link": "https://lmdee.link/eSEZsFnhSKvF?mdasc=site",
@@ -3592,11 +3267,6 @@
  "62277|site": {
   "data": "2026-12-20",
   "link": "https://lmdee.link/aSFEXXZ3aagP?mdasc=site",
-  "motivo": null
- },
- "62299|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/kRCvn78MSCdl?mdasc=site",
   "motivo": null
  },
  "62318|site": {
@@ -3669,11 +3339,6 @@
   "link": "https://lmdee.link/TRDzlkfQueFI?mdasc=site",
   "motivo": null
  },
- "62466|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/vZt3pc2YSLhW?mdasc=site",
-  "motivo": null
- },
  "62492|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/L1BmPAuoNEZB?mdasc=site",
@@ -3697,16 +3362,6 @@
  "63-203|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/s0dZoMzTA9yc?mdasc=site",
-  "motivo": null
- },
- "63-239|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/YD3sPyUnrsGE?mdasc=site",
-  "motivo": null
- },
- "63-241|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/Lk9jN2ASRYix?mdasc=site",
   "motivo": null
  },
  "63099|site": {
@@ -3749,21 +3404,6 @@
   "link": "https://lmdee.link/TvKHKswYkWcl?mdasc=site",
   "motivo": null
  },
- "64224|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/ZDjKmq2IsdKu?mdasc=site",
-  "motivo": null
- },
- "64225|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/SIdi6ySUeGfz?mdasc=site",
-  "motivo": null
- },
- "64226|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/Hox4pEv9ij48?mdasc=site",
-  "motivo": null
- },
  "66585|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/A8Ewnjqk0ieu?mdasc=site",
@@ -3772,11 +3412,6 @@
  "66814|site": {
   "data": "2026-12-20",
   "link": "https://lmdee.link/pmCRn6jp482y?mdasc=site",
-  "motivo": null
- },
- "66820|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/FUH5bllwySmq?mdasc=site",
   "motivo": null
  },
  "66842|site": {
@@ -3812,11 +3447,6 @@
  "69344|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/YspcMZwqpaqG?mdasc=site",
-  "motivo": null
- },
- "69730|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/eLhjH94uNQ0i?mdasc=site",
   "motivo": null
  },
  "69972|site": {
@@ -3857,6 +3487,11 @@
  "7131456|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/VfWA4bCMSvKE?mdasc=site",
+  "motivo": null
+ },
+ "717738|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/0TXS0SGaucwO?mdasc=site",
   "motivo": null
  },
  "720|site": {
@@ -3922,11 +3557,6 @@
  "75957|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/dr86RWH89jVq?mdasc=site",
-  "motivo": null
- },
- "763-1087|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/AppW2igwUA9f?mdasc=site",
   "motivo": null
  },
  "763-1089|site": {
@@ -3999,11 +3629,6 @@
   "link": "https://lmdee.link/6zfKLAPQ3h29?mdasc=site",
   "motivo": null
  },
- "831|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/Pb9TW91JfPAJ?mdasc=site",
-  "motivo": null
- },
  "83305|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/qWhweuge6yA0?mdasc=site",
@@ -4017,6 +3642,11 @@
  "83496|site": {
   "data": "2026-12-15",
   "link": "https://lmdee.link/aIOJwhMiPjDt?mdasc=site",
+  "motivo": null
+ },
+ "841-1223|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/LOPM2vWOdLZA?mdasc=site",
   "motivo": null
  },
  "84226|site": {
@@ -4034,19 +3664,9 @@
   "link": "https://lmdee.link/9eEkVNZYdFQi?mdasc=site",
   "motivo": null
  },
- "847-1247|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/k2bRwEOPXtxJ?mdasc=site",
-  "motivo": null
- },
  "847-1251|site": {
   "data": "2026-12-31",
   "link": "https://lmdee.link/A79khAsdONbC?mdasc=site",
-  "motivo": null
- },
- "85|site": {
-  "data": "2026-12-15",
-  "link": "https://lmdee.link/WRQCIdzQo4sX?mdasc=site",
   "motivo": null
  },
  "86325|site": {
@@ -4149,9 +3769,9 @@
   "link": "https://lmdee.link/gGoMP6DZ3zwM?mdasc=site",
   "motivo": null
  },
- "875-1309|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/HQOfL6rFOGmI?mdasc=site",
+ "875-1311|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/2h3UXK9UpBM1?mdasc=site",
   "motivo": null
  },
  "875-1313|site": {
@@ -4189,14 +3809,14 @@
   "link": "https://lmdee.link/2o57dwDaOcYx?mdasc=site",
   "motivo": null
  },
+ "877-1337|site": {
+  "data": "2027-01-02",
+  "link": "https://lmdee.link/gjMGYf3Fz9l8?mdasc=site",
+  "motivo": null
+ },
  "879-1339|site": {
   "data": "2027-01-01",
   "link": "https://lmdee.link/4c7LnvwRpjC2?mdasc=site",
-  "motivo": null
- },
- "879-1343|site": {
-  "data": "2026-12-18",
-  "link": "https://lmdee.link/ernBDPEpzgJH?mdasc=site",
   "motivo": null
  },
  "87913|site": {
